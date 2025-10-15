@@ -50,6 +50,37 @@ int task2() {
 	}
 }
 
+int task3() {
+	double a, b, c;
+
+	cout << "Podaj liczbe a >> ";
+	cin >> a;
+	cout << "Podaj liczbe b >> ";
+	cin >> b;
+	cout << "Podaj liczbe c >> ";
+	cin >> c;
+
+	int delta = b * b - 4 * a * c;
+
+	if (delta < 0) {
+		double realPart = -b / (2 * a);
+		double imagPart = sqrt(-delta) / (2 * a);
+		cout << "Pierwiastki zespolone:" << endl;
+		cout << "x1 = " << realPart << " + " << imagPart << "i" << endl;
+		cout << "x2 = " << realPart << " - " << imagPart << "i" << endl;
+		return 0;
+	} else if (delta == 0) {
+		double x = -b / (2 * a);
+		cout << "Jedno rozwiazanie: x1 = x2 = " << x << endl;
+		return 1;
+	} else {
+		double x1 = (-b - sqrt(delta)) / (2 * a);
+		double x2 = (-b + sqrt(delta)) / (2 * a);
+		cout << "Dwa rozwiazania: x1 = " << x1 << ", x2 = " << x2 << endl;
+		return 2;
+	}
+}
+
 int main() {
 	/* 
 		a) Program przerwa³ pracê i otrzyma³em wyj¹tek: Integer division by zero. Gdy reszta z dzielenia jest nie zerowa otrzymujemy czêœæ ca³kowit¹, gdy¿ na int wykonujemy dzielenie ca³kowite.
@@ -57,4 +88,5 @@ int main() {
 	*/
 	cout << task1() << endl;
 	cout << task2() << endl;
+	task3();
 }
