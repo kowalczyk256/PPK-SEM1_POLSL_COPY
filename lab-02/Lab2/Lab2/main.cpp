@@ -81,6 +81,31 @@ int task3() {
 	}
 }
 
+int task4() {
+	double xa, ya, xo, yo, xp, yp;
+
+	cout << "Podaj wspolrzedne A (xa ya) >> ";
+	cin >> xa >> ya;
+	cout << "Podaj wspolrzedne O (xo yo) >> ";
+	cin >> xo >> yo;
+	cout << "Podaj wspolrzedne P (xp yp) >> ";
+	cin >> xp >> yp;
+
+	double d1 = sqrt(pow(xo - xa, 2) + pow(yo - ya, 2));
+	double d2 = sqrt(pow(xp - xa, 2) + pow(yp - ya, 2));
+
+	if (d1 < d2) {
+		cout << "Punkt O jest blizej punktu A" << endl;
+		return 1;
+	} else if (d1 == d2) {
+		cout << "Punkt O i P sa w tej samej odleglosci do punktu A" << endl;
+		return 0;
+	} else {
+		cout << "Punkt P jest blizej punktu A" << endl;
+		return 2;
+	}
+}
+
 int main() {
 	/* 
 		a) Program przerwa³ pracê i otrzyma³em wyj¹tek: Integer division by zero. Gdy reszta z dzielenia jest nie zerowa otrzymujemy czêœæ ca³kowit¹, gdy¿ na int wykonujemy dzielenie ca³kowite.
@@ -89,4 +114,5 @@ int main() {
 	cout << task1() << endl;
 	cout << task2() << endl;
 	task3();
+	task4();
 }
