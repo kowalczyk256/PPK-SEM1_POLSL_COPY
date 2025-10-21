@@ -1,0 +1,132 @@
+#include <iostream>
+
+using namespace std; 
+
+void task1a()
+{
+	int number;
+	cout << "Podaj liczbe calkowita >> ";
+	cin >> number;
+
+	cout << "Petla for: " << endl;
+	for (int i = 1; i <= number; i++)
+	{
+		cout << i << endl;
+	}
+
+	cout << "Petla while: " << endl;
+	int j = 1;
+	while (j <= number)
+	{
+		cout << j << endl;
+		j++;
+	}
+
+	cout << "Petla do while: " << endl;
+	int k = 1;
+	do
+	{
+		cout << k << endl;
+		k++;
+	} while (k <= number);
+}
+
+void task1b()
+{
+	int number;
+	cout << "Podaj liczbe calkowita >> ";
+	cin >> number;
+
+	cout << "Petla for: " << endl;
+	for (int i = number; i >= 1; i--)
+	{
+		cout << i << endl;
+	}
+
+	cout << "Petla while: " << endl;
+	int j = number;
+	while (j >= 1)
+	{
+		cout << j << endl;
+		j--;
+	}
+
+	cout << "Petla do while: " << endl;
+	int k = number;
+	do
+	{
+		cout << k << endl;
+		k--;
+	} while (k >= 1);
+}
+
+void task1c()
+{
+	int start, stop, divisor;
+
+	cout << "Podaj liczbe calkowita start >> ";
+	cin >> start;
+	cout << endl;
+	cout << "Podaj liczbe calkowita stop >> ";
+	cin >> stop;
+	cout << endl;
+	cout << "Podaj liczbe calkowita divisor >> ";
+	cin >> divisor;
+	cout << endl;
+
+	while (start <= stop)
+	{
+		if (start % divisor == 0)
+		{
+			cout << start << endl;
+		}
+		start++;
+	}
+}
+
+void task1d() {
+	double basis;
+	int exponent;
+	cout << "Podaj podstawe >> ";
+	cin >> basis;
+	cout << "Podaj wykladnik >> ";
+	cin >> exponent;
+
+	int counter;          
+	double result = 1.0;  
+
+	if (exponent > 0) {
+		counter = 0;
+	}
+	else if (exponent == 0) {
+		cout << "Wynik: 1" << endl;
+		return;
+	}
+	else {
+		counter = 0;
+		basis = 1 / basis; 
+		exponent = -exponent;
+	}
+
+	while (true) {
+		result *= basis;
+		counter++;
+
+		if (counter == exponent) {
+			cout << "Wynik: " << result << endl;
+			break;
+		}
+	}
+}
+
+int main()
+{
+	task1a();
+	cout << "----------------------------------" << endl;
+	task1b();
+	cout << "----------------------------------" << endl;
+	task1c();
+	cout << "----------------------------------" << endl;
+	task1d();
+	cout << "----------------------------------" << endl;
+}
