@@ -119,6 +119,21 @@ void task1d() {
 	}
 }
 
+bool task2()
+{
+	int number;
+
+	cout << "Podaj liczbe calkowita dodatnia >> ";
+	cin >> number;
+
+	if (number <= 1) return false;
+	int limit = int(sqrt(number));
+	for (int d = 2; d <= limit; d++) {
+		if (number % d == 0) return false;
+	}
+	return true;
+}
+
 int main()
 {
 	task1a();
@@ -129,4 +144,9 @@ int main()
 	cout << "----------------------------------" << endl;
 	task1d();
 	cout << "----------------------------------" << endl;
+	if (task2() == true) {
+		cout << "Liczba jest pierwsza" << endl;
+	} else {
+		cout << "Liczba nie jest pierwsza" << endl;
+	}
 }
