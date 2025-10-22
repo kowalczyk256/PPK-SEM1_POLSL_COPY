@@ -1,5 +1,8 @@
 #include <iostream>
 #include <random>
+#include <vector>
+#include <algorithm>
+#include <cmath>
 
 using namespace std; 
 
@@ -172,6 +175,46 @@ void task3()
 	cout << "Liczba ktora nalezalo odgadnac to: " << randomNumber << endl;
 }
 
+void task4()
+{
+	vector<double> numbers;
+	double number;
+	char operation = 't';
+
+	while (operation == 't')
+	{
+		cout << "Podaj liczbe >> ";
+		cin >> number;
+		numbers.push_back(number);
+		cout << "Wprowadzac dalej? (t/n) >> ";
+		cin >> operation;
+
+		if (operation == 'n')
+		{
+			double sum = 0.0;
+			for (double num : numbers)
+			{
+				sum += num;
+			}
+			double average = sum / numbers.size();
+
+			double sumSqDiff = 0.0;
+			for (double num : numbers)
+			{
+				sumSqDiff += (num - average) * (num - average);
+			}
+			double stddev = sqrt(sumSqDiff / numbers.size());
+
+			cout << "Ilosc wprowadzonych liczb: " << numbers.size() << endl;
+			cout << "Srednia wprowadzonych liczb: " << average << endl;
+			cout << "Minimalna wartosc: " << *min_element(numbers.begin(), numbers.end()) << endl;
+			cout << "Maksymalna wartosc: " << *max_element(numbers.begin(), numbers.end()) << endl;
+			cout << "Odchylenie standardowe: " << stddev << endl;
+			return;
+		}
+	}
+}
+
 int main()
 {
 	task1a();
@@ -189,5 +232,7 @@ int main()
 	}
 	cout << "----------------------------------" << endl;
 	task3();
+	cout << "----------------------------------" << endl;
+	task4();
 	cout << "----------------------------------" << endl;
 }
