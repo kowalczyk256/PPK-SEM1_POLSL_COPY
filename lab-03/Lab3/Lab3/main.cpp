@@ -1,8 +1,11 @@
+//Paweł Kowalczyk © 2025
+
 #include <iostream>
 #include <random>
 #include <vector>
 #include <algorithm>
 #include <cmath>
+#include <iomanip>
 
 using namespace std; 
 
@@ -215,6 +218,26 @@ void task4()
 	}
 }
 
+void task5() {
+	const int size = 0x10;
+
+	cout << "   |";
+	for (int i = 1; i < size; i++) {
+		cout << setw(4) << hex << noshowbase << nouppercase << i;
+	}
+	cout << endl;
+	cout << string(4 + 4 * (size - 1), '-') << endl;
+
+	for (int row = 1; row < size; row++) {
+		cout << hex << noshowbase << nouppercase << setw(2) << row << " |";
+		for (int col = 1; col < size; col++) {
+			int result = row * col;
+			cout << setw(4) << hex << noshowbase << nouppercase << result;
+		}
+		cout << endl;
+	}
+}
+
 int main()
 {
 	task1a();
@@ -234,5 +257,8 @@ int main()
 	task3();
 	cout << "----------------------------------" << endl;
 	task4();
-	cout << "----------------------------------" << endl;
+	cout << "----------------------------------------------------------------" << endl;
+	task5();
+	cout << "----------------------------------------------------------------" << endl;
+	return 0;
 }
