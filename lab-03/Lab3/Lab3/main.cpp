@@ -1,4 +1,5 @@
 #include <iostream>
+#include <random>
 
 using namespace std; 
 
@@ -134,6 +135,43 @@ bool task2()
 	return true;
 }
 
+int rand_int(int low, int high)
+{
+	static default_random_engine re{ random_device{}() };
+	using Dist = uniform_int_distribution<int>;
+	static Dist uid{};
+	return uid(re, Dist::param_type{ low,high });
+}
+
+
+void task3()
+{
+	int licznik = 5;
+	int randomNumber = rand_int(1, 100);
+	cout << "Podaj liczbe 1-100 >> " << endl;
+
+	for(int i = 1; i <= licznik; i++)
+	{
+		int input;
+		cin >> input;
+		if (input == randomNumber)
+		{
+			cout << "Gratulacje! Trafiles liczbe!" << endl;
+			return;
+		}
+		else if (input < randomNumber)
+		{
+			cout << "Twoja liczba jest za mala." << endl;
+		}
+		else
+		{
+			cout << "Twoja liczba jest za duza." << endl;
+		}
+		cout << "Pozostalo prob: " << licznik - i << endl;
+	}
+	cout << "Liczba ktora nalezalo odgadnac to: " << randomNumber << endl;
+}
+
 int main()
 {
 	task1a();
@@ -149,4 +187,7 @@ int main()
 	} else {
 		cout << "Liczba nie jest pierwsza" << endl;
 	}
+	cout << "----------------------------------" << endl;
+	task3();
+	cout << "----------------------------------" << endl;
 }
