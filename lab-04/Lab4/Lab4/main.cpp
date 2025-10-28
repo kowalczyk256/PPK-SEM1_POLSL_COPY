@@ -52,8 +52,26 @@ void task1() {
     }
 }
 
+void task2() {
+    constexpr int N = 3;
+    constexpr int M = 4;
+    int tab [N] [M];
+    for (int i = 0; i < N; ++i) {
+        for (int j = 0; j < M; ++j) {
+            tab[i][j] = rand_int(1, 100);
+		}
+    }
+    for (int i = 0; i < N; ++i) {
+        for (int j = 0; j < M; ++j) {
+            cout << tab[i][j] << "\t";
+        }
+    }
+ }
+
 
 int main(){
     task1();
 	cout << "\n---------------------------------------------------" << endl;
+    task2();
+    cout << "\n---------------------------------------------------" << endl;
 }
