@@ -87,11 +87,42 @@ void task2() {
     }
 }
 
+void task3() {
+    const int N = 6;
+    int tab[N][N];
+
+    int current = 1;
+    int left = 0, right = N - 1, top = 0, bottom = N - 1;
+
+    while (left <= right && top <= bottom) {
+        for (int col = left; col <= right; ++col)
+            tab[top][col] = current++;
+        top++;
+        for (int row = top; row <= bottom; ++row)
+            tab[row][right] = current++;
+        right--;
+        for (int col = right; col >= left; --col)
+            tab[bottom][col] = current++;
+        bottom--;
+        for (int row = bottom; row >= top; --row)
+            tab[row][left] = current++;
+        left++;
+    }
+
+    for (int row = 0; row < N; ++row) {
+        for (int col = 0; col < N; ++col) {
+            cout << tab[row][col] << "\t";
+        }
+        cout << endl;
+    }
+}
+
 int main(){
     task1();
 	cout << "\n---------------------------------------------------" << endl;
     task2();
     cout << "\n---------------------------------------------------" << endl;
+    task3();
 
 	return 0;
 }
