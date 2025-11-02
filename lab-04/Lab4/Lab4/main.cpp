@@ -55,23 +55,43 @@ void task1() {
 void task2() {
     constexpr int N = 3;
     constexpr int M = 4;
-    int tab [N] [M];
+    int tab[N][M];
+    int transposed[M][N];
+
     for (int i = 0; i < N; ++i) {
         for (int j = 0; j < M; ++j) {
             tab[i][j] = rand_int(1, 100);
-		}
+        }
     }
+
+    cout << "Tablica oryginalna:\n";
     for (int i = 0; i < N; ++i) {
         for (int j = 0; j < M; ++j) {
             cout << tab[i][j] << "\t";
         }
+        cout << endl;
     }
- }
 
+    for (int i = 0; i < N; ++i) {
+        for (int j = 0; j < M; ++j) {
+            transposed[j][i] = tab[i][j];
+        }
+    }
+
+    cout << "\nTablica transponowana:\n";
+    for (int i = 0; i < M; ++i) {
+        for (int j = 0; j < N; ++j) {
+            cout << transposed[i][j] << "\t";
+        }
+        cout << endl;
+    }
+}
 
 int main(){
     task1();
 	cout << "\n---------------------------------------------------" << endl;
     task2();
     cout << "\n---------------------------------------------------" << endl;
+
+	return 0;
 }
