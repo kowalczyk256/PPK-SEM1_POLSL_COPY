@@ -1,4 +1,4 @@
-//Paweł Kowalczyk © 2025
+﻿//Paweł Kowalczyk © 2025
 
 #include <iostream>
 #include <random>
