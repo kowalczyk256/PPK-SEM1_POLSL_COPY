@@ -1,5 +1,6 @@
 #include <iostream>
 #include <random>
+#include <cmath>
 using namespace std;
 
 int rand_int(int low, int high)
@@ -39,11 +40,16 @@ double task3(double base, int exponent) {
         return result;
 }
 
+double task4(int x1, int y1, int x2, int y2) {
+    return sqrt((x2 - x1) * (x2 - x1) + (y2 - y1) * (y2 - y1));
+}
+
 int main() {
     int x = 5, y = 7;
     task1(x, y);
     cout << x << " " << y << endl;
 	cout << "----------------------------------------------------" << endl;
+
     const int N = 10;
     int tab[N];
     task2(tab, N);
@@ -53,11 +59,16 @@ int main() {
     }
 	cout << endl;
     cout << "----------------------------------------------------" << endl;
+
     double base = 2.0;
     int exponent = -3;
 
     cout << base << " ^ " << exponent << " = " << task3(base, exponent) << endl;
     cout << "----------------------------------------------------" << endl;
 
+    int x1 = 5, y1 = 3;
+    int x2 = 14, y2 = 7;
+    cout << "Odleglosc to: " << task4(x1, x2, y1, y2) << endl;
+    cout << "----------------------------------------------------" << endl;
     return 0;
 }
