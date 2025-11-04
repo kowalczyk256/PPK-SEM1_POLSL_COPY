@@ -44,6 +44,13 @@ double task4(int x1, int y1, int x2, int y2) {
     return sqrt((x2 - x1) * (x2 - x1) + (y2 - y1) * (y2 - y1));
 }
 
+void task5(int tab[], int N) {
+    for (int i = 0; i < N; i++) {
+        cout << tab[i] << " ";
+    }
+    cout << endl;
+}
+
 int main() {
     int x = 5, y = 7;
     task1(x, y);
@@ -69,6 +76,10 @@ int main() {
     int x1 = 5, y1 = 3;
     int x2 = 14, y2 = 7;
     cout << "Odleglosc to: " << task4(x1, x2, y1, y2) << endl;
+    cout << "----------------------------------------------------" << endl;
+
+    //Tablica z zadania 2.
+    task5(tab, N);
     cout << "----------------------------------------------------" << endl;
     return 0;
 }
