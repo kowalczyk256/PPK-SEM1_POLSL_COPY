@@ -51,6 +51,15 @@ void task5(int tab[], int N) {
     cout << endl;
 }
 
+void task6(int tab[], int N) {
+    if (N < 0) {
+        cout << endl;
+        return;
+    }
+    cout << tab[N] << " ";
+    task6(tab, N - 1);
+}
+
 int main() {
     int x = 5, y = 7;
     task1(x, y);
@@ -79,7 +88,12 @@ int main() {
     cout << "----------------------------------------------------" << endl;
 
     //Tablica z zadania 2.
+    cout << "Iteracja" << endl;
     task5(tab, N);
+    cout << "----------------------------------------------------" << endl;
+
+    cout << "Rekurencja" << endl;
+    task6(tab, N);
     cout << "----------------------------------------------------" << endl;
     return 0;
 }
