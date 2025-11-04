@@ -22,6 +22,23 @@ void task2(int tab[], int N) {
     }
 }
 
+double task3(double base, int exponent) {
+    if (exponent == 0)
+        return 1.0;
+
+    double result = 1.0;
+    int absExponent = exponent > 0 ? exponent : -exponent;
+
+    for (int i = 0; i < absExponent; i++) {
+        result *= base;
+    }
+
+    if (exponent < 0)
+        return 1.0 / result;
+    else
+        return result;
+}
+
 int main() {
     int x = 5, y = 7;
     task1(x, y);
@@ -36,5 +53,11 @@ int main() {
     }
 	cout << endl;
     cout << "----------------------------------------------------" << endl;
+    double base = 2.0;
+    int exponent = -3;
+
+    cout << base << " ^ " << exponent << " = " << task3(base, exponent) << endl;
+    cout << "----------------------------------------------------" << endl;
+
     return 0;
 }
