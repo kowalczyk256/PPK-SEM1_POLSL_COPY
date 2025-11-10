@@ -51,13 +51,11 @@ void task5(int tab[], int N) {
     cout << endl;
 }
 
-void task6(int tab[], int N) {
-    if (N < 0) {
-        cout << endl;
-        return;
-    }
-    cout << tab[N] << " ";
-    task6(tab, N - 1);
+void task6(int tab[], int N, int Nmax) {
+    if (N < 0) return;
+    task6(tab, N - 1, Nmax);
+    cout << tab[N];
+    if (N != Nmax) cout << " ";
 }
 
 int main() {
@@ -93,7 +91,8 @@ int main() {
     cout << "----------------------------------------------------" << endl;
 
     cout << "Rekurencja" << endl;
-    task6(tab, N);
+    task6(tab, N - 1, N - 1);
+    cout << endl;
     cout << "----------------------------------------------------" << endl;
     return 0;
 }
