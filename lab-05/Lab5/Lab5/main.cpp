@@ -122,6 +122,32 @@ void task9(int tab[], int N) {
     cout << endl;
 }
 
+enum TypRozwiazania { dwa_rozwiazania, jedno_rozwiazanie, brak_rozwiazan };
+
+TypRozwiazania task10(double a, double b, double c, double& x110, double& x210) {
+    if (a == 0) {
+        if (b == 0) return brak_rozwiazan;
+        x110 = -c / b;
+        x210 = x110;
+        return jedno_rozwiazanie;
+    }
+
+    double delta = b * b - 4 * a * c;
+    if (delta > 0) {
+        x110 = (-b - sqrt(delta)) / (2 * a);
+        x210 = (-b + sqrt(delta)) / (2 * a);
+        return dwa_rozwiazania;
+    }
+    else if (delta == 0) {
+        x110 = -b / (2 * a);
+        x210 = x110;
+        return jedno_rozwiazanie;
+    }
+    else {
+        return brak_rozwiazan;
+    }
+}
+
 int main() {
     int x = 5, y = 7;
     task1(x, y);
@@ -154,6 +180,7 @@ int main() {
     task5(tab, N);
     cout << "----------------------------------------------------" << endl;
 
+    //Tablica z zadania 2.
     cout << "Rekurencja" << endl;
     task6(tab, N - 1, N - 1);
     cout << endl;
@@ -185,7 +212,25 @@ int main() {
     }
     cout << "----------------------------------------------------" << endl;
 
+    //Tablica z zadania 2.
     task9(tab, N);
+    cout << "----------------------------------------------------" << endl;
+
+    double a, b, c, x110, x210;
+    cout << "Podaj wspolczynniki a, b, c: ";
+    cin >> a >> b >> c;
+
+    TypRozwiazania wynik = task10(a, b, c, x110, x210);
+
+    if (wynik == dwa_rozwiazania) {
+        cout << "Dwa rozwiazania: x1 = " << x110 << ", x2 = " << x210 << endl;
+    }
+    else if (wynik == jedno_rozwiazanie) {
+        cout << "Jedno rozwiazanie: x = " << x110 << endl;
+    }
+    else {
+        cout << "Brak rozwiazan rzeczywistych." << endl;
+    }
     cout << "----------------------------------------------------" << endl;
 
     return 0;
