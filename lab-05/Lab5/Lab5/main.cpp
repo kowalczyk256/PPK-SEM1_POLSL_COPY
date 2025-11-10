@@ -76,6 +76,30 @@ int task7b(int n) {
     return b;
 }
 
+enum TypUkladu { oznaczony, sprzeczny, nieoznaczony };
+
+TypUkladu task8(
+    double a1, double b1, double c1,
+    double a2, double b2, double c2,
+    double& x8, double& y8
+) {
+    double W = a1 * b2 - a2 * b1;
+    double Wx = c1 * b2 - c2 * b1;
+    double Wy = a1 * c2 - a2 * c1;
+
+    if (W != 0) {
+        x8 = Wx / W;
+        y8 = Wy / W;
+        return oznaczony;
+    }
+    else if (Wx == 0 && Wy == 0) {
+        return nieoznaczony;
+    }
+    else {
+        return sprzeczny;
+    }
+}
+
 int main() {
     int x = 5, y = 7;
     task1(x, y);
@@ -117,6 +141,26 @@ int main() {
     cout << "----------------------------------------------------" << endl;
 
     cout << task7b(7) << endl;
+    cout << "----------------------------------------------------" << endl;
+
+    double a1, b1, c1, a2, b2, c2;
+    double x8, y8;
+
+    cout << "Podaj wspolczynniki pierwszego rownania (a1 b1 c1): ";
+    cin >> a1 >> b1 >> c1;
+    cout << "Podaj wspolczynniki drugiego rownania (a2 b2 c2): ";
+    cin >> a2 >> b2 >> c2;
+
+    TypUkladu result = task8(a1, b1, c1, a2, b2, c2, x8, y8);
+    if (result == oznaczony) {
+        cout << "Rozwiazanie ukladu rownan x = " << x8 << ", y = " << y8 << endl;
+    }
+    else if (result == nieoznaczony) {
+        cout << "Uklad nieoznaczony, nieskonczenie wiele rozwiazan." << endl;
+    }
+    else {
+        cout << "Uklad sprzeczny, brak rozwiazan." << endl;
+    }
     cout << "----------------------------------------------------" << endl;
 
     return 0;
