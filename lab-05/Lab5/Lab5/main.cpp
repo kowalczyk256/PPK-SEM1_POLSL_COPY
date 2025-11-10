@@ -1,3 +1,5 @@
+// Pawe³ Kowalczyk 2025 ©
+
 #include <iostream>
 #include <random>
 #include <cmath>
@@ -148,6 +150,11 @@ TypRozwiazania task10(double a, double b, double c, double& x110, double& x210) 
     }
 }
 
+int task11(int N) {
+    if (N == 0) return 0;
+    return 2 * task10(N - 1) + 1;
+}
+
 int main() {
     int x = 5, y = 7;
     task1(x, y);
@@ -232,6 +239,12 @@ int main() {
         cout << "Brak rozwiazan rzeczywistych." << endl;
     }
     cout << "----------------------------------------------------" << endl;
+
+    int n;
+    cout << "Podaj liczbe krazkow: ";
+    cin >> n;
+    int moves = task11(n);
+    cout << "Minimalna liczba ruchow: " << moves << endl;
 
     return 0;
 }
