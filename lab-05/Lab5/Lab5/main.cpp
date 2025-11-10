@@ -58,6 +58,24 @@ void task6(int tab[], int N, int Nmax) {
     if (N != Nmax) cout << " ";
 }
 
+int task7a(int n) {
+    if (n == 1 || n == 2) {
+        return 1;
+    }
+    return task7a(n - 1) + task7a(n - 2);
+}
+
+int task7b(int n) {
+    int a = 1;
+    int b = 1;
+    for (int i = 2; i < n; i++) {
+        int temp = b;
+        b = a + b;
+        a = temp;
+    }
+    return b;
+}
+
 int main() {
     int x = 5, y = 7;
     task1(x, y);
@@ -94,5 +112,12 @@ int main() {
     task6(tab, N - 1, N - 1);
     cout << endl;
     cout << "----------------------------------------------------" << endl;
+
+    cout << task7a(7) << endl;
+    cout << "----------------------------------------------------" << endl;
+
+    cout << task7b(7) << endl;
+    cout << "----------------------------------------------------" << endl;
+
     return 0;
 }
