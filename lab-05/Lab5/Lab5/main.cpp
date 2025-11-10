@@ -100,6 +100,28 @@ TypUkladu task8(
     }
 }
 
+void task9(int tab[], int N) {
+    int min_idx = 0;
+
+    for (int i = 0; i < N - 1; i++) {
+        int min_idx = i;
+        for (int j = i + 1; j < N; j++) {
+            if (tab[j] < tab[min_idx])
+                min_idx = j;
+        }
+        int temp = tab[i];
+        tab[i] = tab[min_idx];
+        tab[min_idx] = temp;
+    }
+
+    cout << "Posortowana tablica: ";
+
+    for (int i = 0; i < N; ++i) {
+        cout << tab[i] << " ";
+    }
+    cout << endl;
+}
+
 int main() {
     int x = 5, y = 7;
     task1(x, y);
@@ -161,6 +183,9 @@ int main() {
     else {
         cout << "Uklad sprzeczny, brak rozwiazan." << endl;
     }
+    cout << "----------------------------------------------------" << endl;
+
+    task9(tab, N);
     cout << "----------------------------------------------------" << endl;
 
     return 0;
