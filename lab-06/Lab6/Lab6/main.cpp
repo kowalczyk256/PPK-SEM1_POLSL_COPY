@@ -5,6 +5,7 @@
 #include <vector>
 #include <cmath>
 #include <stdexcept>
+#include <iomanip>
 
 using namespace std;
 
@@ -64,6 +65,41 @@ int task2(const string& filename, int& N, double& avg, double& sd) {
     return 1;
 }
 
+int task3(string filename, int x, int y) {
+    ofstream file(filename);
+    if (!file.is_open()) {
+        return false;
+    }
+
+    file << setw(4) << "*";
+    for (int j = 1; j <= x; ++j) {
+        file << setw(4) << j;
+    }
+    file << "\n";
+
+
+    file << string(4 * (x + 1), '-') << "\n";
+
+    for (int i = 1; i <= y; ++i) {
+        file << setw(4) << i;
+        for (int j = 1; j <= x; ++j) {
+            file << setw(4) << i * j;
+        }
+        file << "\n";
+    }
+
+    file.close();
+
+    ifstream readFile(filename);
+    string line;
+    while (getline(readFile, line)) {
+        cout << line << "\n";
+    }
+    readFile.close();
+
+    return 1;
+}
+
 int main(){
     if (task1("numbers.txt", 10, 1, 100)) {
         cout << "Zapis powiodl sie!\n";
@@ -80,5 +116,12 @@ int main(){
 
     task2(filename, N, avg, sd);
     cout << "Ilosc liczb w pliku: " << N << ", srednia liczb: " << avg << ", odchylenie standardowe: " << sd << endl;
+    cout << "----------------------------------------------------" << endl;
 
+    if (task3("table.txt", 6, 6)) {
+        cout << "Zapisano tabliczke mnozenia do pliku" << endl;
+    }
+    cout << "----------------------------------------------------" << endl;
+
+    return 1;
 }
