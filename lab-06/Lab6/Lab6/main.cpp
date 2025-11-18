@@ -2,6 +2,9 @@
 #include <random>
 #include <fstream>
 #include <string>
+#include <vector>
+#include <cmath>
+#include <stdexcept>
 
 using namespace std;
 
@@ -32,6 +35,35 @@ bool task1(const std::string& filename, int N, int d, int g) {
     return true;
 }
 
+int task2(const string& filename, int& N, double& avg, double& sd) {
+    ifstream file(filename);
+    if (!file.is_open()) {
+        return false;
+    }
+
+    vector<int> numbers;
+    double sum_sq_diff = 0;
+    string line;
+
+    while (getline(file, line)) {
+        int num = stoi(line);
+        numbers.push_back(num);
+        avg = avg + num;
+        ++N;
+    }
+
+    avg = avg / N;
+    
+    for (int val : numbers) {
+        sum_sq_diff += pow(val - avg, 2);
+    }
+
+    sd = (N > 1) ? sqrt(sum_sq_diff / (N - 1)) : 0;
+
+    file.close();
+    return 1;
+}
+
 int main(){
     if (task1("numbers.txt", 10, 1, 100)) {
         cout << "Zapis powiodl sie!\n";
@@ -39,4 +71,14 @@ int main(){
     else {
         cout << "Blad zapisu do pliku!\n";
     }
+    cout << "----------------------------------------------------" << endl;
+
+    int N = 0;
+    double avg = 0;
+    double sd = 0;
+    string filename = "numbers.txt";
+
+    task2(filename, N, avg, sd);
+    cout << "Ilosc liczb w pliku: " << N << ", srednia liczb: " << avg << ", odchylenie standardowe: " << sd << endl;
+
 }
