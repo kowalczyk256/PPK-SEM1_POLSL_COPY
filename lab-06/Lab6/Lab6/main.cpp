@@ -65,39 +65,37 @@ int task2(const string& filename, int& N, double& avg, double& sd) {
     return 1;
 }
 
-int task3(string filename, int x, int y) {
+bool task3(const string& filename, int rows, int cols) {
     ofstream file(filename);
     if (!file.is_open()) {
         return false;
     }
 
-    file << setw(4) << "*";
-    for (int j = 1; j <= x; ++j) {
-        file << setw(4) << j;
+    int max_num = rows * cols;
+    int width = to_string(max_num).length() + 2;
+
+    if (width < 4) width = 4;
+
+    file << setw(width) << " " << "|";
+
+    for (int j = 1; j <= cols; ++j) {
+        file << setw(width) << j;
     }
     file << "\n";
 
+    file << string(width, '-') << "+" << string(width * cols, '-') << "\n";
 
-    file << string(4 * (x + 1), '-') << "\n";
+    for (int i = 1; i <= rows; ++i) {
+        file << setw(width) << i << "|";
 
-    for (int i = 1; i <= y; ++i) {
-        file << setw(4) << i;
-        for (int j = 1; j <= x; ++j) {
-            file << setw(4) << i * j;
+        for (int j = 1; j <= cols; ++j) {
+            file << setw(width) << (i * j);
         }
         file << "\n";
     }
 
     file.close();
-
-    ifstream readFile(filename);
-    string line;
-    while (getline(readFile, line)) {
-        cout << line << "\n";
-    }
-    readFile.close();
-
-    return 1;
+    return true;
 }
 
 int main(){
@@ -118,10 +116,11 @@ int main(){
     cout << "Ilosc liczb w pliku: " << N << ", srednia liczb: " << avg << ", odchylenie standardowe: " << sd << endl;
     cout << "----------------------------------------------------" << endl;
 
+
     if (task3("table.txt", 6, 6)) {
-        cout << "Zapisano tabliczke mnozenia do pliku" << endl;
+        cout << "Zapisano tabliczke mnozenia do pliku table.txt" << endl;
     }
     cout << "----------------------------------------------------" << endl;
 
-    return 1;
+    return 0;
 }
