@@ -1,3 +1,5 @@
+// Paweł Kowalczyk 2025 ©
+
 #include <iostream>
 #include <random>
 #include <fstream>
@@ -7,6 +9,7 @@
 #include <stdexcept>
 #include <iomanip>
 #include <sstream>
+#include <cctype>
 
 using namespace std;
 
@@ -106,6 +109,29 @@ void task4(istream& input, ostream& output) {
     input.clear();
 }
 
+bool task5(const string& filename) {
+    ifstream file(filename);
+    if (!file.is_open()) return false;
+
+    int counts[26] = { 0 };
+    char c;
+
+    while (file.get(c)) {
+        c = tolower(c);
+        if (c >= 'a' && c <= 'z') {
+            counts[c - 'a']++;
+        }
+    }
+    file.close();
+
+    for (int i = 0; i < 26; ++i) {
+        if (counts[i] > 0) {
+            cout << (char)(i + 'a') << " " << counts[i] << endl;
+        }
+    }
+    return true;
+}
+
 int main() {
     if (task1("numbers.txt", 10, 1, 100)) {
         cout << "Zapis powiodl sie!\n";
@@ -184,5 +210,13 @@ int main() {
 
     cout << "----------------------------------------------------" << endl;
 
+    ofstream textFile("tekst.txt");
+    textFile << "ala ma lwa.";
+    textFile.close();
+
+    if (!task5("tekst.txt")) {
+        cout << "Blad odczytu pliku." << endl;
+    }
+    
     return 0;
 }
