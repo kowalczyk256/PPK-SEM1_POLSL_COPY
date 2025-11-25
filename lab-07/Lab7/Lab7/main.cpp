@@ -1,7 +1,10 @@
+﻿//Paweł Kowalczyk © 2025
+
 #include <iostream>
 #include <fstream>
 #include <sstream>
 #include <string>
+#include <cctype> 
 
 using namespace std;
 
@@ -48,6 +51,43 @@ bool write_file(const string& filename, const string& content) {
     return true;
 }
 
+string execute_remove(const string& text_to_clean) {
+    string clean_text = "";
+    for (size_t i = 0; i < text_to_clean.length(); ++i) {
+        if (!isspace(text_to_clean[i])) {
+            clean_text += text_to_clean[i];
+        }
+    }
+    return clean_text;
+}
+
+string process_content(const string& raw_content) {
+    stringstream ss(raw_content);
+    string line;
+    string result = "";
+
+    while (getline(ss, line)) {
+        size_t percent_pos = line.find('%');
+
+        if (percent_pos != string::npos) {
+            string text_part = line.substr(0, percent_pos);
+            string command_part = line.substr(percent_pos + 1);
+
+            if (command_part.find("remove") != string::npos) {
+                result += execute_remove(text_part) + "\n";
+            }
+            else {
+                result += text_part + "\n";
+            }
+        }
+        else {
+            result += line + "\n";
+        }
+    }
+
+    return result;
+}
+
 int main(int argc, char* argv[]) {
     string input_file, output_file;
 
@@ -56,16 +96,18 @@ int main(int argc, char* argv[]) {
         return 1;
     }
 
-    string file_content;
-    if (!read_file(input_file, file_content)) {
+    string raw_content;
+    if (!read_file(input_file, raw_content)) {
         return 1;
     }
 
-    if (!write_file(output_file, file_content)) {
+    string processed_content = process_content(raw_content);
+
+    if (!write_file(output_file, processed_content)) {
         return 1;
     }
 
-    cout << "Zawartosc zostala zapisana do pliku wyjsciowego: " << output_file << endl;
+    cout << "Zawartosc zostala przetworzona i zapisana do: " << output_file << endl;
 
     return 0;
 }
