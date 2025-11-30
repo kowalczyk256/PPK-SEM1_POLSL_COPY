@@ -4,7 +4,7 @@
 #include <fstream>
 #include <sstream>
 #include <string>
-#include <cctype> 
+#include <cctype>
 
 using namespace std;
 
@@ -61,6 +61,22 @@ string execute_remove(const string& text_to_clean) {
     return clean_text;
 }
 
+string execute_count(const string& text_to_check) {
+    int space_count = 0;
+    int tab_count = 0;
+
+    for (size_t i = 0; i < text_to_check.length(); ++i) {
+        if (text_to_check[i] == ' ') {
+            space_count++;
+        }
+        else if (text_to_check[i] == '\t') {
+            tab_count++;
+        }
+    }
+
+    return "space:" + to_string(space_count) + " tab:" + to_string(tab_count);
+}
+
 string process_content(const string& raw_content) {
     stringstream ss(raw_content);
     string line;
@@ -75,6 +91,9 @@ string process_content(const string& raw_content) {
 
             if (command_part.find("remove") != string::npos) {
                 result += execute_remove(text_part) + "\n";
+            }
+            else if (command_part.find("count") != string::npos) {
+                result += execute_count(text_part) + "\n";
             }
             else {
                 result += text_part + "\n";
