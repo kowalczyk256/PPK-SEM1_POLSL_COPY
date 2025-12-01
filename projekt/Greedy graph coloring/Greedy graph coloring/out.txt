@@ -1,0 +1,8 @@
+Znalezione wierzcholki (niepokolorowane):
+1 2 4 3 5 
+
+Znalezione krawedzie (format: mniejszy wiekszy):
+(1, 2)
+(3, 4)
+(2, 4)
+(1, 5)
