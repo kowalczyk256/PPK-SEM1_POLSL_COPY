@@ -51,6 +51,15 @@ bool write_file(const string& filename, const string& content) {
     return true;
 }
 
+bool is_blank(const string& text) {
+    for (size_t i = 0; i < text.length(); ++i) {
+        if (!isspace(text[i])) {
+            return false;
+        }
+    }
+    return true;
+}
+
 string execute_remove(const string& text_to_clean) {
     string clean_text = "";
     for (size_t i = 0; i < text_to_clean.length(); ++i) {
@@ -111,12 +120,10 @@ string execute_count_chars(const string& text_to_check, const string& chars_to_c
 
 string execute_replace(string text, const string& to_find, const string& to_replace) {
     size_t pos = 0;
-
     while ((pos = text.find(to_find, pos)) != string::npos) {
         text.replace(pos, to_find.length(), to_replace);
         pos += to_replace.length();
     }
-
     return text;
 }
 
@@ -124,11 +131,17 @@ string process_content(const string& raw_content) {
     stringstream ss(raw_content);
     string line;
     string result = "";
+
     string cmd_remove = "remove";
     string cmd_count = "count";
     string cmd_replace = "replace";
 
     while (getline(ss, line)) {
+
+        if (is_blank(line)) {
+            continue;
+        }
+
         size_t percent_pos = line.find('%');
 
         if (percent_pos != string::npos) {
