@@ -95,28 +95,38 @@ string execute_count(const string& text_to_check) {
 
 string execute_count_chars(const string& text_to_check, const string& chars_to_count) {
     string result = "";
-
     for (size_t i = 0; i < chars_to_count.length(); ++i) {
         char target_char = chars_to_count[i];
         int counter = 0;
-
         for (size_t j = 0; j < text_to_check.length(); ++j) {
             if (text_to_check[j] == target_char) {
                 counter++;
             }
         }
-
         result += target_char;
         result += ":" + to_string(counter) + " ";
     }
-
     return result;
+}
+
+string execute_replace(string text, const string& to_find, const string& to_replace) {
+    size_t pos = 0;
+
+    while ((pos = text.find(to_find, pos)) != string::npos) {
+        text.replace(pos, to_find.length(), to_replace);
+        pos += to_replace.length();
+    }
+
+    return text;
 }
 
 string process_content(const string& raw_content) {
     stringstream ss(raw_content);
     string line;
     string result = "";
+    string cmd_remove = "remove";
+    string cmd_count = "count";
+    string cmd_replace = "replace";
 
     while (getline(ss, line)) {
         size_t percent_pos = line.find('%');
@@ -125,17 +135,16 @@ string process_content(const string& raw_content) {
             string text_part = line.substr(0, percent_pos);
             string command_part = line.substr(percent_pos + 1);
 
-            size_t remove_pos = command_part.find("remove");
-            size_t count_pos = command_part.find("count");
+            size_t remove_pos = command_part.find(cmd_remove);
+            size_t count_pos = command_part.find(cmd_count);
+            size_t replace_pos = command_part.find(cmd_replace);
 
             if (remove_pos != string::npos) {
                 string args = "";
-                size_t args_start = remove_pos + 6;
-
+                size_t args_start = remove_pos + cmd_remove.length();
                 while (args_start < command_part.length() && isspace(command_part[args_start])) {
                     args_start++;
                 }
-
                 if (args_start < command_part.length()) {
                     args = command_part.substr(args_start);
                     result += execute_remove_chars(text_part, args) + "\n";
@@ -146,18 +155,32 @@ string process_content(const string& raw_content) {
             }
             else if (count_pos != string::npos) {
                 string args = "";
-                size_t args_start = count_pos + 5;
-
+                size_t args_start = count_pos + cmd_count.length();
                 while (args_start < command_part.length() && isspace(command_part[args_start])) {
                     args_start++;
                 }
-
                 if (args_start < command_part.length()) {
                     args = command_part.substr(args_start);
                     result += execute_count_chars(text_part, args) + "\n";
                 }
                 else {
                     result += execute_count(text_part) + "\n";
+                }
+            }
+            else if (replace_pos != string::npos) {
+                size_t args_start = replace_pos + cmd_replace.length();
+                string args = command_part.substr(args_start);
+
+                stringstream ss_args(args);
+                string from_str, to_str;
+
+                ss_args >> from_str >> to_str;
+
+                if (!from_str.empty() && !to_str.empty()) {
+                    result += execute_replace(text_part, from_str, to_str) + "\n";
+                }
+                else {
+                    result += text_part + "\n";
                 }
             }
             else {
