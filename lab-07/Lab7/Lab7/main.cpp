@@ -71,7 +71,6 @@ string execute_remove_chars(const string& text_to_clean, const string& chars_to_
                 break;
             }
         }
-
         if (!should_remove) {
             clean_text += text_to_clean[i];
         }
@@ -94,6 +93,26 @@ string execute_count(const string& text_to_check) {
     return "space:" + to_string(space_count) + " tab:" + to_string(tab_count);
 }
 
+string execute_count_chars(const string& text_to_check, const string& chars_to_count) {
+    string result = "";
+
+    for (size_t i = 0; i < chars_to_count.length(); ++i) {
+        char target_char = chars_to_count[i];
+        int counter = 0;
+
+        for (size_t j = 0; j < text_to_check.length(); ++j) {
+            if (text_to_check[j] == target_char) {
+                counter++;
+            }
+        }
+
+        result += target_char;
+        result += ":" + to_string(counter) + " ";
+    }
+
+    return result;
+}
+
 string process_content(const string& raw_content) {
     stringstream ss(raw_content);
     string line;
@@ -107,6 +126,7 @@ string process_content(const string& raw_content) {
             string command_part = line.substr(percent_pos + 1);
 
             size_t remove_pos = command_part.find("remove");
+            size_t count_pos = command_part.find("count");
 
             if (remove_pos != string::npos) {
                 string args = "";
@@ -124,8 +144,21 @@ string process_content(const string& raw_content) {
                     result += execute_remove(text_part) + "\n";
                 }
             }
-            else if (command_part.find("count") != string::npos) {
-                result += execute_count(text_part) + "\n";
+            else if (count_pos != string::npos) {
+                string args = "";
+                size_t args_start = count_pos + 5;
+
+                while (args_start < command_part.length() && isspace(command_part[args_start])) {
+                    args_start++;
+                }
+
+                if (args_start < command_part.length()) {
+                    args = command_part.substr(args_start);
+                    result += execute_count_chars(text_part, args) + "\n";
+                }
+                else {
+                    result += execute_count(text_part) + "\n";
+                }
             }
             else {
                 result += text_part + "\n";
