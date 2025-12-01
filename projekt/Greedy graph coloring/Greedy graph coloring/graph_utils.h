@@ -1,12 +1,12 @@
 /**
  * @file graph_utils.h
- * @brief Plik nag³ówkowy zawieraj¹cy deklaracje struktur danych i funkcji pomocniczych.
+ * @brief Plik nagÅ‚Ã³wkowy zawierajÄ…cy deklaracje struktur danych i funkcji pomocniczych.
  *
- * Plik ten definiuje niezbêdne typy danych do reprezentacji grafu (zbiory wierzcho³ków
- * i krawêdzi) oraz zapowiada funkcje odpowiedzialne za obs³ugê wejœcia/wyjœcia,
- * w tym parsowanie argumentów linii poleceñ i wczytywanie pliku z danymi.
+ * Plik ten definiuje niezbÄ™dne typy danych do reprezentacji grafu (zbiory wierzchoÅ‚Ã³w
+ * i krawÄ™dzi) oraz zapowiada funkcje odpowiedzialne za obsÅ‚ugÄ™ wejÅ›cia/wyjÅ›cia,
+ * w tym parsowanie argumentÃ³w linii poleceÅ„ i wczytywanie pliku z danymi.
  *
- * @author Pawe³ Kowalczyk
+ * @author PaweÅ‚ Kowalczyk
  */
 
 #ifndef GRAPH_UTILS_H
@@ -23,9 +23,9 @@ using namespace std;
 
  /**
  * @struct PairHash
- * @brief Prosta struktura haszuj¹ca dla par liczb.
- * * Potrzebna, aby u¿ywaæ pair w unordered_set.
- * Zamienia parê liczb na jeden unikalny numer.
+ * @brief Prosta struktura haszujÄ…ca dla par liczb.
+ * * Potrzebna, aby uÅ¼ywaÄ‡ pair w unordered_set.
+ * Zamienia pary liczb na jeden unikalny numer.
  */
 struct PairHash {
     size_t operator()(const pair<int, int>& p) const {
@@ -35,62 +35,62 @@ struct PairHash {
 
 /**
  * @typedef VertexSet
- * @brief Alias dla typu zbioru wierzcho³ków.
+ * @brief Alias dla typu zbioru wierzchoÅ‚kÃ³w.
  *
- * U¿ywamy unordered_set<int>, aby przechowywaæ unikalne numery wierzcho³ków.
- * Zbiór ten automatycznie ignoruje duplikaty i zapewnia szybki dostêp.
+ * UÅ¼ywamy unordered_set<int>, aby przechowywaÄ‡ unikalne numery wierzchoÅ‚kÃ³w.
+ * ZbiÃ³r ten automatycznie ignoruje duplikaty i zapewnia szybki dostÄ™p.
  */
 using VertexSet = unordered_set<int>;
 
 /**
  * @typedef EdgeSet
- * @brief Alias dla typu zbioru krawêdzi.
+ * @brief Alias dla typu zbioru krawÄ™dzi.
  *
- * U¿ywamy unordered_set z nasz¹ w³asn¹ struktur¹ haszuj¹c¹ PairHash.
- * Przechowuje pary wierzcho³ków (u, v) reprezentuj¹ce krawêdzie.
+ * UÅ¼ywamy unordered_set z naszÄ… wÅ‚asnÄ… strukturÄ… haszujÄ…cÄ… PairHash.
+ * Przechowuje pary wierzchoÅ‚kÃ³w (u, v) reprezentujÄ…ce krawÄ™dzie.
  */
 using EdgeSet = unordered_set<pair<int, int>, PairHash>;
 
 /**
- * @brief Parsuje argumenty przekazane z wiersza poleceñ.
+ * @brief Parsuje argumenty przekazane z wiersza poleceÅ„.
  *
- * Funkcja analizuje tablicê argv w poszukiwaniu prze³¹czników:
- * -i (œcie¿ka wejœciowa)
- * -o (œcie¿ka wyjœciowa)
+ * Funkcja analizuje tablicÄ™ argv w poszukiwaniu przeÅ‚Ä…cznikÃ³w:
+ * -i (Å›cieÅ¼ka wejÅ›ciowa)
+ * -o (Å›cieÅ¼ka wyjÅ›ciowa)
  *
- * @param argc Liczba argumentów (przekazana z funkcji main).
- * @param argv Tablica wskaŸników na argumenty (przekazana z funkcji main).
- * @param inputPath Referencja do stringa, gdzie zostanie zapisana œcie¿ka pliku wejœciowego.
- * @param outputPath Referencja do stringa, gdzie zostanie zapisana œcie¿ka pliku wyjœciowego.
- * @return true Jeœli znaleziono oba wymagane prze³¹czniki i ich wartoœci.
- * @return false Jeœli brakuje argumentów lub s¹ one niepoprawne.
+ * @param argc Liczba argumentÃ³w (przekazana z funkcji main).
+ * @param argv Tablica wskaÅºnikÃ³w na argumenty (przekazana z funkcji main).
+ * @param inputPath Referencja do stringa, gdzie zostanie zapisana Å›cieÅ¼ka pliku wejÅ›ciowego.
+ * @param outputPath Referencja do stringa, gdzie zostanie zapisana Å›cieÅ¼ka pliku wyjÅ›ciowego.
+ * @return true JeÅ›li znaleziono oba wymagane przeÅ‚Ä…czniki i ich wartoÅ›ci.
+ * @return false JeÅ›li brakuje argumentÃ³w lub sÄ… one niepoprawne.
  */
 bool parseArguments(int argc, char* argv[], string& inputPath, string& outputPath);
 
 /**
- * @brief Wczytuje strukturê grafu z pliku tekstowego.
+ * @brief Wczytuje strukturÄ™ grafu z pliku tekstowego.
  *
  * Funkcja otwiera plik, usuwa z niego znaki formatowania (nawiasy, przecinki),
- * a nastêpnie wczytuje pary liczb. Buduje zbiór wierzcho³ków oraz krawêdzi.
- * Zapewnia, ¿e w parze reprezentuj¹cej krawêdŸ mniejsza liczba jest zawsze pierwsza.
+ * a nastÄ™pnie wczytuje pary liczb. Buduje zbiÃ³r wierzchoÅ‚kÃ³w oraz krawÄ™dzi.
+ * Zapewnia, Å¼e w parze reprezentujÄ…cej krawÄ™dÅº mniejsza liczba jest zawsze pierwsza.
  *
- * @param filename Œcie¿ka do pliku z definicj¹ grafu.
- * @param vertices Referencja do zbioru wierzcho³ków, który zostanie wype³niony.
- * @param edges Referencja do zbioru krawêdzi, który zostanie wype³niony.
- * @return true Jeœli plik zosta³ poprawnie otwarty i wczytany.
- * @return false Jeœli wyst¹pi³ b³¹d otwarcia pliku.
+ * @param filename Å›cieÅ¼ka do pliku z definicjÄ… grafu.
+ * @param vertices Referencja do zbioru wierzchoÅ‚kÃ³w, ktÃ³ry zostanie wypeÅ‚niony.
+ * @param edges Referencja do zbioru krawÄ™dzi, ktÃ³ry zostanie wypeÅ‚niony.
+ * @return true JeÅ›li plik zostaÅ‚ poprawnie otwarty i wczytany.
+ * @return false JeÅ›li wystÄ…piÅ‚ bÅ‚Ä…d otwarcia pliku.
  */
 bool loadGraph(const string& filename, VertexSet& vertices, EdgeSet& edges);
 
 /**
  * @brief Zapisuje wczytany graf do pliku (funkcja testowa).
  *
- * S³u¿y do weryfikacji etapu 1 zadania. Zapisuje listê wierzcho³ków
- * oraz listê krawêdzi w czytelnym formacie do wskazanego pliku.
+ * SÅ‚uÅ¼y do weryfikacji etapu 1 zadania. Zapisuje listÄ™ wierzchoÅ‚kÃ³w
+ * oraz listÄ™ krawÄ™dzi w czytelnym formacie do wskazanego pliku.
  *
- * @param filename Œcie¿ka do pliku wynikowego.
- * @param vertices Zbiór wczytanych wierzcho³ków.
- * @param edges Zbiór wczytanych krawêdzi.
+ * @param filename Å›cieÅ¼ka do pliku wynikowego.
+ * @param vertices ZbiÃ³r wczytanych wierzchoÅ‚kÃ³w.
+ * @param edges ZbiÃ³r wczytanych krawÄ™dzi.
  */
 void saveGraphDebug(const string& filename, const VertexSet& vertices, const EdgeSet& edges);
 

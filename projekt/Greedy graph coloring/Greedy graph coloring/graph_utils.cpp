@@ -1,13 +1,13 @@
 /**
  * @file graph_utils.cpp
- * @brief Implementacja funkcji pomocniczych do obs≥ugi grafu i plikÛw.
+ * @brief Implementacja funkcji pomocniczych do obs≈Çugi grafu i plik√≥w.
  *
- * Plik ten zawiera definicje funkcji zadeklarowanych w pliku nag≥Ûwkowym graph_utils.h.
- * Znajduje siÍ tutaj szczegÛ≥owa logika parsowania argumentÛw wiersza poleceÒ,
- * algorytm "czyszczenia" i wczytywania danych z pliku wejúciowego oraz funkcje
- * testowe do zapisu wynikÛw.
+ * Plik ten zawiera definicje funkcji zadeklarowanych w pliku nag≈Ç√≥wkowym graph_utils.h.
+ * Znajduje siƒô tutaj szczeg≈Çowa logika parsowania argument√≥w wiersza polece≈Ñ,
+ * algorytm "czyszczenia" i wczytywania danych z pliku wej≈õciowego oraz funkcje
+ * testowe do zapisu wynik√≥w.
  *
- * @author Pawe≥ Kowalczyk
+ * @author Pawe≈Ç Kowalczyk
  */
 
 #include "graph_utils.h"

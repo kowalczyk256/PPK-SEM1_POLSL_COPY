@@ -1,18 +1,18 @@
 /**
  * @file main.cpp
- * @brief G³ówny plik programu realizuj¹cego zach³anne kolorowanie grafu.
+ * @brief GÅ‚Ã³wny plik programu realizujÄ…cego zachÅ‚anne kolorowanie grafu.
  *
- * Plik zawiera funkcjê main, która pe³ni rolê zarz¹dcy aplikacji.
- * Odpowiada za sterowanie przep³ywem danych: weryfikuje argumenty startowe,
- * inicjuje puste struktury danych (zbiory wierzcho³ków i krawêdzi) oraz
- * wywo³uje odpowiednie funkcje z modu³u graph_utils w celu przetworzenia danych.
+ * Plik zawiera funkcjÄ™ main, ktÃ³ra peÅ‚ni rolÄ™ zarzÄ…dcy aplikacji.
+ * Odpowiada za sterowanie przepÅ‚ywem danych: weryfikuje argumenty startowe,
+ * inicjuje puste struktury danych (zbiory wierzchoÅ‚kÃ³w i krawÄ™dzi) oraz
+ * wywoÅ‚uje odpowiednie funkcje z moduÅ‚u graph_utils w celu przetworzenia danych.
  * 
- * @param argc Liczba argumentów wiersza poleceñ.
- * @param argv Tablica argumentów wiersza poleceñ.
- * @return 0 Pomyœlne zakoñczenie.
- * @return 1 B³¹d parsowania argumentów.
- * @return 2 B³¹d wczytywania grafu.
- * @author Pawe³ Kowalczyk
+ * @param argc Liczba argumentÃ³w wiersza poleceÅ„.
+ * @param argv Tablica argumentÃ³w wiersza poleceÅ„.
+ * @return 0 PomyÅ›lne zakoÅ„czenie.
+ * @return 1 BÅ‚Ä…d parsowania argumentÃ³w.
+ * @return 2 BÅ‚Ä…d wczytywania grafu.
+ * @author PaweÅ‚ Kowalczyk
  */
 
 #include <iostream>
