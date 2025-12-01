@@ -61,6 +61,24 @@ string execute_remove(const string& text_to_clean) {
     return clean_text;
 }
 
+string execute_remove_chars(const string& text_to_clean, const string& chars_to_remove) {
+    string clean_text = "";
+    for (size_t i = 0; i < text_to_clean.length(); ++i) {
+        bool should_remove = false;
+        for (size_t j = 0; j < chars_to_remove.length(); ++j) {
+            if (text_to_clean[i] == chars_to_remove[j]) {
+                should_remove = true;
+                break;
+            }
+        }
+
+        if (!should_remove) {
+            clean_text += text_to_clean[i];
+        }
+    }
+    return clean_text;
+}
+
 string execute_count(const string& text_to_check) {
     int space_count = 0;
     int tab_count = 0;
@@ -73,7 +91,6 @@ string execute_count(const string& text_to_check) {
             tab_count++;
         }
     }
-
     return "space:" + to_string(space_count) + " tab:" + to_string(tab_count);
 }
 
@@ -89,8 +106,23 @@ string process_content(const string& raw_content) {
             string text_part = line.substr(0, percent_pos);
             string command_part = line.substr(percent_pos + 1);
 
-            if (command_part.find("remove") != string::npos) {
-                result += execute_remove(text_part) + "\n";
+            size_t remove_pos = command_part.find("remove");
+
+            if (remove_pos != string::npos) {
+                string args = "";
+                size_t args_start = remove_pos + 6;
+
+                while (args_start < command_part.length() && isspace(command_part[args_start])) {
+                    args_start++;
+                }
+
+                if (args_start < command_part.length()) {
+                    args = command_part.substr(args_start);
+                    result += execute_remove_chars(text_part, args) + "\n";
+                }
+                else {
+                    result += execute_remove(text_part) + "\n";
+                }
             }
             else if (command_part.find("count") != string::npos) {
                 result += execute_count(text_part) + "\n";
