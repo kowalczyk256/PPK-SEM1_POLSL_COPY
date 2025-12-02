@@ -4,6 +4,7 @@
 #include <random>
 #include <vector>
 #include <algorithm>
+#include <utility>
 
 using namespace std;
 
@@ -31,6 +32,21 @@ void task3(vector<int>& v, int &min, int &max) {
     max = *max_element(v.begin(), v.end());
 }
 
+void task4(vector<int>& v, int N) {
+    for (int i = 0; i < N - 1; i++) {
+        int min_idx = i;
+
+        for (int j = i + 1; j < N; j++) {
+            if (v[j] < v[min_idx])
+                min_idx = j;
+        }
+
+        int temp = v[i];
+        v[i] = v[min_idx];
+        v[min_idx] = temp;
+    }
+}
+
 int main() {
     vector<int> v;
     task1(v, 10);
@@ -44,6 +60,11 @@ int main() {
 
     task3(v, min, max);
     cout << "Min: " << min << " Max: " << max << endl;
+    cout << "---------------------------------------------------" << endl;
+
+    task4(v, 10);
+    cout << "Posortowany wektor:" << endl;
+    task2(v, 10);
     cout << "---------------------------------------------------" << endl;
 
 	return 0;
