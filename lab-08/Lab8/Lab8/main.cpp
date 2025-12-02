@@ -3,6 +3,7 @@
 #include <iostream>
 #include <random>
 #include <vector>
+#include <algorithm>
 
 using namespace std;
 
@@ -25,6 +26,11 @@ void task2(vector<int>& v, int N) {
     cout << endl;
 }
 
+void task3(vector<int>& v, int &min, int &max) {
+    min = *min_element(v.begin(), v.end());
+    max = *max_element(v.begin(), v.end());
+}
+
 int main() {
     vector<int> v;
     task1(v, 10);
@@ -33,5 +39,12 @@ int main() {
 
     task2(v, 10);
     cout << "---------------------------------------------------" << endl;
+
+    int min, max;
+
+    task3(v, min, max);
+    cout << "Min: " << min << " Max: " << max << endl;
+    cout << "---------------------------------------------------" << endl;
+
 	return 0;
 }
