@@ -70,6 +70,40 @@ void task5a(string nazwa_pliku, vector<string>& imiona, vector<string>& nazwiska
     plik.close();
 }
 
+enum class FormatZapisu {
+    ImieNazwiskoRok,
+    NazwiskoRokImie,
+    RokNazwiskoImie
+};
+
+void task5b(string nazwa_pliku, const vector<string>& imiona, const vector<string>& nazwiska, const vector<int>& lata, FormatZapisu format) {
+    ofstream plik(nazwa_pliku);
+
+    if (!plik.is_open()) {
+        cerr << "Blad: Nie mozna utworzyc pliku " << nazwa_pliku << endl;
+        return;
+    }
+
+    size_t n = imiona.size();
+    for (size_t i = 0; i < n; ++i) {
+        switch (format) {
+        case FormatZapisu::ImieNazwiskoRok:
+            plik << imiona[i] << " " << nazwiska[i] << " " << lata[i];
+            break;
+        case FormatZapisu::NazwiskoRokImie:
+            plik << nazwiska[i] << " " << lata[i] << " " << imiona[i];
+            break;
+        case FormatZapisu::RokNazwiskoImie:
+            plik << lata[i] << " " << nazwiska[i] << " " << imiona[i];
+            break;
+        }
+        plik << endl;
+    }
+
+    plik.close();
+    cout << "Zapisano dane do pliku: " << nazwa_pliku << endl;
+}
+
 int main() {
     vector<int> v;
     task1(v, 10);
@@ -100,6 +134,11 @@ int main() {
         for (size_t i = 0; i < imiona.size(); ++i) {
             cout << i << ": " << imiona[i] << " " << nazwiska[i] << ", ur. " << lata_urodzenia[i] << endl;
         }
+
+        cout << "---------------------------------------------------" << endl;
+
+        task5b("wynik_format1.txt", imiona, nazwiska, lata_urodzenia, FormatZapisu::ImieNazwiskoRok);
+        task5b("wynik_format2.txt", imiona, nazwiska, lata_urodzenia, FormatZapisu::NazwiskoRokImie);
     }
     else {
         cout << "Nie udalo sie wczytac danych (pusty plik lub brak pliku)." << endl;
