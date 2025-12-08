@@ -142,6 +142,11 @@ void task5c(vector<string>& imiona, vector<string>& nazwiska, vector<int>& lata,
     }
 }
 
+void task5d(string nazwa_pliku_wyjsciowego, vector<string>& imiona, vector<string>& nazwiska, vector<int>& lata) {
+    task5c(imiona, nazwiska, lata, KryteriumSortowania::Rok, false);
+    task5b(nazwa_pliku_wyjsciowego, imiona, nazwiska, lata, FormatZapisu::RokNazwiskoImie);
+}
+
 int main() {
     vector<int> v;
     task1(v, 10);
@@ -165,26 +170,19 @@ int main() {
     vector<string> imiona;
     vector<string> nazwiska;
     vector<int> lata_urodzenia;
+
     task5a("osoby.txt", imiona, nazwiska, lata_urodzenia);
 
     if (!imiona.empty()) {
-        cout << "Wczytano " << imiona.size() << " osob:" << endl;
-        for (size_t i = 0; i < imiona.size(); ++i) {
-            cout << i << ": " << imiona[i] << " " << nazwiska[i] << ", ur. " << lata_urodzenia[i] << endl;
-        }
+        cout << "Wczytano " << imiona.size() << " osob." << endl;
 
         cout << "---------------------------------------------------" << endl;
 
-        task5c(imiona, nazwiska, lata_urodzenia, KryteriumSortowania::Rok, true);
+        task5d("wynik_task5d.txt", imiona, nazwiska, lata_urodzenia);
 
         for (size_t i = 0; i < imiona.size(); ++i) {
-            cout << i << ": " << imiona[i] << " " << nazwiska[i] << ", ur. " << lata_urodzenia[i] << endl;
+            cout << lata_urodzenia[i] << " " << nazwiska[i] << " " << imiona[i] << endl;
         }
-
-        cout << "---------------------------------------------------" << endl;
-
-        task5b("wynik_format1.txt", imiona, nazwiska, lata_urodzenia, FormatZapisu::ImieNazwiskoRok);
-        task5b("wynik_format2.txt", imiona, nazwiska, lata_urodzenia, FormatZapisu::NazwiskoRokImie);
     }
     else {
         cout << "Nie udalo sie wczytac danych (pusty plik lub brak pliku)." << endl;
