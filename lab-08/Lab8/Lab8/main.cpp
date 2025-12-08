@@ -104,6 +104,44 @@ void task5b(string nazwa_pliku, const vector<string>& imiona, const vector<strin
     cout << "Zapisano dane do pliku: " << nazwa_pliku << endl;
 }
 
+enum class KryteriumSortowania {
+    Imie,
+    Nazwisko,
+    Rok
+};
+
+void task5c(vector<string>& imiona, vector<string>& nazwiska, vector<int>& lata, KryteriumSortowania kryterium, bool rosnaco) {
+    size_t n = imiona.size();
+    for (size_t i = 0; i < n - 1; ++i) {
+        size_t best_idx = i;
+
+        for (size_t j = i + 1; j < n; ++j) {
+            bool lepszy = false;
+
+            if (kryterium == KryteriumSortowania::Imie) {
+                if (rosnaco) lepszy = imiona[j] < imiona[best_idx];
+                else         lepszy = imiona[j] > imiona[best_idx];
+            }
+            else if (kryterium == KryteriumSortowania::Nazwisko) {
+                if (rosnaco) lepszy = nazwiska[j] < nazwiska[best_idx];
+                else         lepszy = nazwiska[j] > nazwiska[best_idx];
+            }
+            else if (kryterium == KryteriumSortowania::Rok) {
+                if (rosnaco) lepszy = lata[j] < lata[best_idx];
+                else         lepszy = lata[j] > lata[best_idx];
+            }
+
+            if (lepszy) {
+                best_idx = j;
+            }
+        }
+
+        swap(imiona[i], imiona[best_idx]);
+        swap(nazwiska[i], nazwiska[best_idx]);
+        swap(lata[i], lata[best_idx]);
+    }
+}
+
 int main() {
     vector<int> v;
     task1(v, 10);
@@ -131,6 +169,14 @@ int main() {
 
     if (!imiona.empty()) {
         cout << "Wczytano " << imiona.size() << " osob:" << endl;
+        for (size_t i = 0; i < imiona.size(); ++i) {
+            cout << i << ": " << imiona[i] << " " << nazwiska[i] << ", ur. " << lata_urodzenia[i] << endl;
+        }
+
+        cout << "---------------------------------------------------" << endl;
+
+        task5c(imiona, nazwiska, lata_urodzenia, KryteriumSortowania::Rok, true);
+
         for (size_t i = 0; i < imiona.size(); ++i) {
             cout << i << ": " << imiona[i] << " " << nazwiska[i] << ", ur. " << lata_urodzenia[i] << endl;
         }
