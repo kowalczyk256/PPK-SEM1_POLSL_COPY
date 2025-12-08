@@ -5,6 +5,8 @@
 #include <vector>
 #include <algorithm>
 #include <utility>
+#include <fstream>
+#include <string>
 
 using namespace std;
 
@@ -27,7 +29,8 @@ void task2(vector<int>& v, int N) {
     cout << endl;
 }
 
-void task3(vector<int>& v, int &min, int &max) {
+void task3(vector<int>& v, int& min, int& max) {
+    if (v.empty()) return;
     min = *min_element(v.begin(), v.end());
     max = *max_element(v.begin(), v.end());
 }
@@ -47,6 +50,26 @@ void task4(vector<int>& v, int N) {
     }
 }
 
+void task5a(string nazwa_pliku, vector<string>& imiona, vector<string>& nazwiska, vector<int>& lata) {
+    ifstream plik(nazwa_pliku);
+
+    if (!plik.is_open()) {
+        cerr << "Blad: Nie mozna otworzyc pliku " << nazwa_pliku << endl;
+        return;
+    }
+
+    string imie, nazwisko;
+    int rok;
+
+    while (plik >> imie >> nazwisko >> rok) {
+        imiona.push_back(imie);
+        nazwiska.push_back(nazwisko);
+        lata.push_back(rok);
+    }
+
+    plik.close();
+}
+
 int main() {
     vector<int> v;
     task1(v, 10);
@@ -56,7 +79,7 @@ int main() {
     task2(v, 10);
     cout << "---------------------------------------------------" << endl;
 
-    int min, max;
+    int min = 0, max = 0;
 
     task3(v, min, max);
     cout << "Min: " << min << " Max: " << max << endl;
@@ -67,5 +90,21 @@ int main() {
     task2(v, 10);
     cout << "---------------------------------------------------" << endl;
 
-	return 0;
+    vector<string> imiona;
+    vector<string> nazwiska;
+    vector<int> lata_urodzenia;
+    task5a("osoby.txt", imiona, nazwiska, lata_urodzenia);
+
+    if (!imiona.empty()) {
+        cout << "Wczytano " << imiona.size() << " osob:" << endl;
+        for (size_t i = 0; i < imiona.size(); ++i) {
+            cout << i << ": " << imiona[i] << " " << nazwiska[i] << ", ur. " << lata_urodzenia[i] << endl;
+        }
+    }
+    else {
+        cout << "Nie udalo sie wczytac danych (pusty plik lub brak pliku)." << endl;
+    }
+    cout << "---------------------------------------------------" << endl;
+
+    return 0;
 }
