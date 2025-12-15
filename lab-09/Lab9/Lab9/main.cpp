@@ -7,9 +7,22 @@
 
 using namespace std;
 
-struct Wektor {
+struct Vector {
     double x;
     double y;
+};
+
+enum Type {
+    SUMMER,
+    WINTER
+};
+
+struct Wheel {
+    Type type;
+};
+
+struct Car {
+    Wheel wheels[4];
 };
 
 int rand_int(int low, int high) {
@@ -18,119 +31,171 @@ int rand_int(int low, int high) {
     return uid(re);
 }
 
-Wektor task1a(Wektor w1, Wektor w2) {
-    Wektor wynik;
-    wynik.x = w1.x + w2.x;
-    wynik.y = w1.y + w2.y;
-    return wynik;
+string getTypeString(Type t) {
+    return (t == SUMMER) ? "Letnie" : "Zimowe";
 }
 
-Wektor task1b(Wektor w1, Wektor w2) {
-    Wektor wynik;
-    wynik.x = w1.x - w2.x;
-    wynik.y = w1.y - w2.y;
-    return wynik;
+Vector task1a(Vector v1, Vector v2) {
+    Vector result;
+    result.x = v1.x + v2.x;
+    result.y = v1.y + v2.y;
+    return result;
 }
 
-double task1c(Wektor w) {
-    return sqrt(w.x * w.x + w.y * w.y);
+Vector task1b(Vector v1, Vector v2) {
+    Vector result;
+    result.x = v1.x - v2.x;
+    result.y = v1.y - v2.y;
+    return result;
 }
 
-Wektor task1d(Wektor w, double skala) {
-    Wektor wynik;
-    wynik.x = w.x * skala;
-    wynik.y = w.y * skala;
-    return wynik;
+double task1c(Vector v) {
+    return sqrt(v.x * v.x + v.y * v.y);
 }
 
-double task1e(Wektor w1, Wektor w2) {
-    return w1.x * w2.x + w1.y * w2.y;
+Vector task1d(Vector v, double scale) {
+    Vector result;
+    result.x = v.x * scale;
+    result.y = v.y * scale;
+    return result;
 }
 
-void task1f(int n, string nazwaPliku) {
-    ofstream plik(nazwaPliku);
-    if (plik.is_open()) {
+double task1e(Vector v1, Vector v2) {
+    return v1.x * v2.x + v1.y * v2.y;
+}
+
+void task1f(int n, string filename) {
+    ofstream file(filename);
+    if (file.is_open()) {
         for (int i = 0; i < n; i++) {
             double rx = rand_int(0, 1000) / 10.0;
             double ry = rand_int(0, 1000) / 10.0;
-            plik << rx << " " << ry << endl;
+            file << rx << " " << ry << endl;
         }
-        plik.close();
-        cout << "Generowanie: Zapisano " << n << " wektorow do pliku " << nazwaPliku << endl;
+        file.close();
+        cout << "Generowanie: Zapisano " << n << " wektorow do pliku " << filename << endl;
     }
 }
 
-void task1g(string nazwaPliku) {
-    ifstream plik(nazwaPliku);
-    vector<Wektor> punkty;
-    double wczytaneX, wczytaneY;
+void task1g(string filename) {
+    ifstream file(filename);
+    vector<Vector> points;
+    double loadedX, loadedY;
 
-    if (!plik.is_open()) {
+    if (!file.is_open()) {
         return;
     }
 
-    while (plik >> wczytaneX >> wczytaneY) {
-        punkty.push_back({ wczytaneX, wczytaneY });
+    while (file >> loadedX >> loadedY) {
+        points.push_back({ loadedX, loadedY });
     }
-    plik.close();
+    file.close();
 
-    if (punkty.size() < 2) {
+    if (points.size() < 2) {
         return;
     }
 
-    double maxDystans = -1.0;
-    Wektor p1 = { 0, 0 }, p2 = { 0, 0 };
+    double maxDistance = -1.0;
+    Vector p1 = { 0, 0 }, p2 = { 0, 0 };
 
-    for (size_t i = 0; i < punkty.size(); i++) {
-        for (size_t j = i + 1; j < punkty.size(); j++) {
-            Wektor diff = task1b(punkty[i], punkty[j]);
-            double dystans = task1c(diff);
+    for (size_t i = 0; i < points.size(); i++) {
+        for (size_t j = i + 1; j < points.size(); j++) {
+            Vector diff = task1b(points[i], points[j]);
+            double distance = task1c(diff);
 
-            if (dystans > maxDystans) {
-                maxDystans = dystans;
-                p1 = punkty[i];
-                p2 = punkty[j];
+            if (distance > maxDistance) {
+                maxDistance = distance;
+                p1 = points[i];
+                p2 = points[j];
             }
         }
     }
 
     cout << "Najdalsze punkty: [" << p1.x << ", " << p1.y << "] i [" << p2.x << ", " << p2.y << "]" << endl;
-    cout << "Odleglosc: " << maxDystans << endl;
+    cout << "Odleglosc: " << maxDistance << endl;
+}
+
+bool CheckCar(Car c) {
+    Type firstType = c.wheels[0].type;
+    for (int i = 1; i < 4; i++) {
+        if (c.wheels[i].type != firstType) {
+            return false;
+        }
+    }
+    return true;
+}
+
+void SetType(Car& c, Type t) {
+    for (int i = 0; i < 4; i++) {
+        c.wheels[i].type = t;
+    }
 }
 
 int main() {
-    Wektor wektor1 = { 3.0, 4.0 };
-    Wektor wektor2 = { 1.0, 2.0 };
-    string nazwaPliku = "punkty.txt";
+    Vector vector1 = { 3.0, 4.0 };
+    Vector vector2 = { 1.0, 2.0 };
+    string filename = "punkty.txt";
 
-    cout << "Wektor 1: [" << wektor1.x << ", " << wektor1.y << "]" << endl;
-    cout << "Wektor 2: [" << wektor2.x << ", " << wektor2.y << "]" << endl;
+    cout << "=== ZADANIE 1: WEKTORY ===" << endl;
+    cout << "Wektor 1: [" << vector1.x << ", " << vector1.y << "]" << endl;
+    cout << "Wektor 2: [" << vector2.x << ", " << vector2.y << "]" << endl;
     cout << "----------------------------------------" << endl;
 
-    Wektor suma = task1a(wektor1, wektor2);
-    cout << "Suma: [" << suma.x << ", " << suma.y << "]" << endl;
+    Vector sum = task1a(vector1, vector2);
+    cout << "Suma: [" << sum.x << ", " << sum.y << "]" << endl;
     cout << "----------------------------------------" << endl;
 
-    Wektor roznica = task1b(wektor1, wektor2);
-    cout << "Roznica: [" << roznica.x << ", " << roznica.y << "]" << endl;
+    Vector diff = task1b(vector1, vector2);
+    cout << "Roznica: [" << diff.x << ", " << diff.y << "]" << endl;
     cout << "----------------------------------------" << endl;
 
-    double dlugosc = task1c(wektor1);
-    cout << "Dlugosc (wektor 1): " << dlugosc << endl;
+    double length = task1c(vector1);
+    cout << "Dlugosc (Wektor 1): " << length << endl;
     cout << "----------------------------------------" << endl;
 
-    Wektor przeskalowany = task1d(wektor1, 2.0);
-    cout << "Skalowanie (wektor 1 * 2.0): [" << przeskalowany.x << ", " << przeskalowany.y << "]" << endl;
+    Vector scaled = task1d(vector1, 2.0);
+    cout << "Skalowanie (Wektor 1 * 2.0): [" << scaled.x << ", " << scaled.y << "]" << endl;
     cout << "----------------------------------------" << endl;
 
-    double iloczyn = task1e(wektor1, wektor2);
-    cout << "Iloczyn skalarny: " << iloczyn << endl;
+    double dotProduct = task1e(vector1, vector2);
+    cout << "Iloczyn skalarny: " << dotProduct << endl;
     cout << "----------------------------------------" << endl;
 
-    task1f(10, nazwaPliku);
+    task1f(10, filename);
     cout << "----------------------------------------" << endl;
 
-    task1g(nazwaPliku);
+    task1g(filename);
+    cout << "----------------------------------------" << endl;
+    cout << endl;
+
+    Car myCar;
+    myCar.wheels[0].type = SUMMER;
+    myCar.wheels[1].type = WINTER;
+    myCar.wheels[2].type = SUMMER;
+    myCar.wheels[3].type = SUMMER;
+
+    cout << "=== ZADANIE 2: SAMOCHOD ===" << endl;
+    cout << "Stan poczatkowy:" << endl;
+    for (int i = 0; i < 4; i++) {
+        cout << "Kolo " << i << ": " << getTypeString(myCar.wheels[i].type) << endl;
+    }
+    cout << "----------------------------------------" << endl;
+
+    bool isConsistent = CheckCar(myCar);
+    cout << "Wynik CheckCar (mieszane opony): " << (isConsistent ? "Prawda" : "Falsz") << endl;
+    cout << "----------------------------------------" << endl;
+
+    SetType(myCar, WINTER);
+    cout << "Uzyto SetType aby zmienic wszystkie na Zimowe." << endl;
+
+    isConsistent = CheckCar(myCar);
+    cout << "Wynik CheckCar (po zmianie): " << (isConsistent ? "Prawda" : "Falsz") << endl;
+    cout << "----------------------------------------" << endl;
+
+    cout << "Stan koncowy:" << endl;
+    for (int i = 0; i < 4; i++) {
+        cout << "Kolo " << i << ": " << getTypeString(myCar.wheels[i].type) << endl;
+    }
     cout << "----------------------------------------" << endl;
 
     return 0;
