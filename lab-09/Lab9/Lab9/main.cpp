@@ -25,6 +25,12 @@ struct Car {
     Wheel wheels[4];
 };
 
+struct Date {
+    int year;
+    int month;
+    int day;
+};
+
 int rand_int(int low, int high) {
     static default_random_engine re{ random_device{}() };
     uniform_int_distribution<int> uid{ low, high };
@@ -131,41 +137,72 @@ void SetType(Car& c, Type t) {
     }
 }
 
+bool IsLeapYear(Date d) {
+    return (d.year % 4 == 0 && d.year % 100 != 0) || (d.year % 400 == 0);
+}
+
+int CompareDates(Date d1, Date d2) {
+    if (d1.year != d2.year)
+        return (d1.year > d2.year) ? 1 : -1;
+    if (d1.month != d2.month)
+        return (d1.month > d2.month) ? 1 : -1;
+    if (d1.day != d2.day)
+        return (d1.day > d2.day) ? 1 : -1;
+    return 0;
+}
+
+bool IsValidDate(Date d) {
+    if (d.month < 1 || d.month > 12) return false;
+    if (d.day < 1) return false;
+
+    int daysInMonth[] = { 0, 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31 };
+
+    if (IsLeapYear(d)) {
+        daysInMonth[2] = 29;
+    }
+
+    if (d.day > daysInMonth[d.month]) return false;
+
+    return true;
+}
+
 int main() {
     Vector vector1 = { 3.0, 4.0 };
     Vector vector2 = { 1.0, 2.0 };
     string filename = "punkty.txt";
 
-    cout << "=== ZADANIE 1: WEKTORY ===" << endl;
+    cout << "======================================================================" << endl;
+    cout << "                         ZADANIE 1: WEKTORY                           " << endl;
+    cout << "======================================================================" << endl;
+
     cout << "Wektor 1: [" << vector1.x << ", " << vector1.y << "]" << endl;
     cout << "Wektor 2: [" << vector2.x << ", " << vector2.y << "]" << endl;
-    cout << "----------------------------------------" << endl;
+    cout << "----------------------------------------------------------------------" << endl;
 
     Vector sum = task1a(vector1, vector2);
     cout << "Suma: [" << sum.x << ", " << sum.y << "]" << endl;
-    cout << "----------------------------------------" << endl;
+    cout << "----------------------------------------------------------------------" << endl;
 
     Vector diff = task1b(vector1, vector2);
     cout << "Roznica: [" << diff.x << ", " << diff.y << "]" << endl;
-    cout << "----------------------------------------" << endl;
+    cout << "----------------------------------------------------------------------" << endl;
 
     double length = task1c(vector1);
     cout << "Dlugosc (Wektor 1): " << length << endl;
-    cout << "----------------------------------------" << endl;
+    cout << "----------------------------------------------------------------------" << endl;
 
     Vector scaled = task1d(vector1, 2.0);
     cout << "Skalowanie (Wektor 1 * 2.0): [" << scaled.x << ", " << scaled.y << "]" << endl;
-    cout << "----------------------------------------" << endl;
+    cout << "----------------------------------------------------------------------" << endl;
 
     double dotProduct = task1e(vector1, vector2);
     cout << "Iloczyn skalarny: " << dotProduct << endl;
-    cout << "----------------------------------------" << endl;
+    cout << "----------------------------------------------------------------------" << endl;
 
     task1f(10, filename);
-    cout << "----------------------------------------" << endl;
+    cout << "----------------------------------------------------------------------" << endl;
 
     task1g(filename);
-    cout << "----------------------------------------" << endl;
     cout << endl;
 
     Car myCar;
@@ -174,29 +211,67 @@ int main() {
     myCar.wheels[2].type = SUMMER;
     myCar.wheels[3].type = SUMMER;
 
-    cout << "=== ZADANIE 2: SAMOCHOD ===" << endl;
+    cout << "======================================================================" << endl;
+    cout << "                         ZADANIE 2: SAMOCHOD                          " << endl;
+    cout << "======================================================================" << endl;
+
     cout << "Stan poczatkowy:" << endl;
     for (int i = 0; i < 4; i++) {
         cout << "Kolo " << i << ": " << getTypeString(myCar.wheels[i].type) << endl;
     }
-    cout << "----------------------------------------" << endl;
+    cout << "----------------------------------------------------------------------" << endl;
 
     bool isConsistent = CheckCar(myCar);
     cout << "Wynik CheckCar (mieszane opony): " << (isConsistent ? "Prawda" : "Falsz") << endl;
-    cout << "----------------------------------------" << endl;
+    cout << "----------------------------------------------------------------------" << endl;
 
     SetType(myCar, WINTER);
     cout << "Uzyto SetType aby zmienic wszystkie na Zimowe." << endl;
 
     isConsistent = CheckCar(myCar);
     cout << "Wynik CheckCar (po zmianie): " << (isConsistent ? "Prawda" : "Falsz") << endl;
-    cout << "----------------------------------------" << endl;
+    cout << "----------------------------------------------------------------------" << endl;
 
     cout << "Stan koncowy:" << endl;
     for (int i = 0; i < 4; i++) {
         cout << "Kolo " << i << ": " << getTypeString(myCar.wheels[i].type) << endl;
     }
-    cout << "----------------------------------------" << endl;
+    cout << endl;
+
+    cout << "======================================================================" << endl;
+    cout << "                           ZADANIE 3: DATA                            " << endl;
+    cout << "======================================================================" << endl;
+
+    Date date1 = { 2024, 2, 29 };
+    Date date2 = { 2023, 2, 29 };
+    Date date3 = { 2024, 5, 15 };
+
+    cout << "Data 1: " << date1.year << "-" << date1.month << "-" << date1.day << endl;
+    cout << "Data 2: " << date2.year << "-" << date2.month << "-" << date2.day << endl;
+    cout << "Data 3: " << date3.year << "-" << date3.month << "-" << date3.day << endl;
+    cout << "----------------------------------------------------------------------" << endl;
+
+    bool leap1 = IsLeapYear(date1);
+    cout << "Czy rok " << date1.year << " jest przestepny? " << (leap1 ? "Tak" : "Nie") << endl;
+
+    bool leap2 = IsLeapYear(date2);
+    cout << "Czy rok " << date2.year << " jest przestepny? " << (leap2 ? "Tak" : "Nie") << endl;
+    cout << "----------------------------------------------------------------------" << endl;
+
+    bool valid1 = IsValidDate(date1);
+    cout << "Czy Data 1 jest poprawna? " << (valid1 ? "Tak" : "Nie") << endl;
+
+    bool valid2 = IsValidDate(date2);
+    cout << "Czy Data 2 jest poprawna? " << (valid2 ? "Tak" : "Nie") << endl;
+    cout << "----------------------------------------------------------------------" << endl;
+
+    int comparison = CompareDates(date1, date3);
+    cout << "Porownanie Data 1 vs Data 3: ";
+    if (comparison == 0) cout << "Daty sa rowne";
+    else if (comparison == 1) cout << "Data 1 jest pozniejsza";
+    else cout << "Data 1 jest wczesniejsza";
+    cout << endl;
+    cout << "----------------------------------------------------------------------" << endl;
 
     return 0;
 }
