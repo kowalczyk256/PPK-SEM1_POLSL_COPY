@@ -46,6 +46,11 @@ struct Circle {
     double radius;
 };
 
+struct Person {
+    string name;
+    unsigned int age;
+};
+
 int rand_int(int low, int high) {
     static default_random_engine re{ random_device{}() };
     uniform_int_distribution<int> uid{ low, high };
@@ -213,6 +218,12 @@ CircleRelation GetCircleRelation(Circle c1, Circle c2) {
 }
 
 int main() {
+
+    cout << "######################################################################" << endl;
+    cout << "                               CZESC 1                                " << endl;
+    cout << "######################################################################" << endl;
+    cout << endl;
+
     Vector vector1 = { 3.0, 4.0 };
     Vector vector2 = { 1.0, 2.0 };
     string filename = "punkty.txt";
@@ -350,6 +361,23 @@ int main() {
 
     CircleRelation rel4 = GetCircleRelation(c1, c5);
     cout << "Relacja C1 i C5: " << getRelationString(rel4) << endl;
+    cout << "----------------------------------------------------------------------" << endl;
+    cout << endl;
+
+    cout << "######################################################################" << endl;
+    cout << "                               CZESC 2                                " << endl;
+    cout << "######################################################################" << endl;
+    cout << endl;
+
+    cout << "======================================================================" << endl;
+    cout << "                           ZADANIE 1: OSOBA                           " << endl;
+    cout << "======================================================================" << endl;
+
+    Person person1 = { "Jan", 25 };
+    Person person2 = { "Anna", 30 };
+
+    cout << "Osoba 1: Imie=" << person1.name << ", Wiek=" << person1.age << endl;
+    cout << "Osoba 2: Imie=" << person2.name << ", Wiek=" << person2.age << endl;
     cout << "----------------------------------------------------------------------" << endl;
 
     return 0;
