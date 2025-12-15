@@ -240,6 +240,26 @@ void PrintPeople(const People& people) {
     }
 }
 
+vector<int> FindByName(const People& people, const string& name) {
+    vector<int> indices;
+    for (int i = 0; i < people.count; i++) {
+        if (people.persons[i].name == name) {
+            indices.push_back(i);
+        }
+    }
+    return indices;
+}
+
+vector<int> FindByAgeRange(const People& people, int minAge, int maxAge) {
+    vector<int> indices;
+    for (int i = 0; i < people.count; i++) {
+        if (people.persons[i].age >= minAge && people.persons[i].age <= maxAge) {
+            indices.push_back(i);
+        }
+    }
+    return indices;
+}
+
 int main() {
     Vector vector1 = { 3.0, 4.0 };
     Vector vector2 = { 1.0, 2.0 };
@@ -387,41 +407,57 @@ int main() {
     cout << endl;
 
     cout << "======================================================================" << endl;
-    cout << "                   ZADANIE 1, 2, 3 i 4: OSOBY                         " << endl;
+    cout << "                   ZADANIE 1, 2, 3, 4 i 5: OSOBY                      " << endl;
     cout << "======================================================================" << endl;
 
     People myPeople;
-    myPeople.size = 3;
+    myPeople.size = 5;
     myPeople.count = 0;
     myPeople.persons = new Person[myPeople.size];
 
     cout << "Pojemnosc tablicy: " << myPeople.size << endl;
     cout << "----------------------------------------------------------------------" << endl;
 
-    if (AddPerson(myPeople, "Jan", 25))
-        cout << "Dodano: Jan (25 lat)" << endl;
-    else
-        cout << "Blad dodawania: Jan (25 lat) - Brak miejsca" << endl;
-
-    if (AddPerson(myPeople, "Anna", 30))
-        cout << "Dodano: Anna (30 lat)" << endl;
-    else
-        cout << "Blad dodawania: Anna (30 lat) - Brak miejsca" << endl;
-
-    if (AddPerson(myPeople, "Piotr", 40))
-        cout << "Dodano: Piotr (40 lat)" << endl;
-    else
-        cout << "Blad dodawania: Piotr (40 lat) - Brak miejsca" << endl;
-
-    if (AddPerson(myPeople, "Katarzyna", 22))
-        cout << "Dodano: Katarzyna (22 lat)" << endl;
-    else
-        cout << "Blad dodawania: Katarzyna (22 lat) - Brak miejsca" << endl;
-
-    cout << "----------------------------------------------------------------------" << endl;
+    AddPerson(myPeople, "Jan", 25);
+    AddPerson(myPeople, "Anna", 30);
+    AddPerson(myPeople, "Piotr", 40);
+    AddPerson(myPeople, "Katarzyna", 22);
+    AddPerson(myPeople, "Jan", 45);
 
     PrintPeople(myPeople);
+    cout << "----------------------------------------------------------------------" << endl;
 
+    string searchName = "Jan";
+    cout << "Szukanie imienia: " << searchName << endl;
+    vector<int> foundNameIndices = FindByName(myPeople, searchName);
+
+    if (foundNameIndices.empty()) {
+        cout << "Nie znaleziono osoby o takim imieniu." << endl;
+    }
+    else {
+        cout << "Znaleziono na indeksach (liczone od 0): ";
+        for (int idx : foundNameIndices) {
+            cout << idx << " ";
+        }
+        cout << endl;
+    }
+    cout << "----------------------------------------------------------------------" << endl;
+
+    int minAge = 20;
+    int maxAge = 29;
+    cout << "Szukanie osob w wieku: " << minAge << " - " << maxAge << " lat" << endl;
+    vector<int> foundAgeIndices = FindByAgeRange(myPeople, minAge, maxAge);
+
+    if (foundAgeIndices.empty()) {
+        cout << "Nie znaleziono osob w tym przedziale wiekowym." << endl;
+    }
+    else {
+        cout << "Znaleziono na indeksach (liczone od 0): ";
+        for (int idx : foundAgeIndices) {
+            cout << idx << " ";
+        }
+        cout << endl;
+    }
     cout << "----------------------------------------------------------------------" << endl;
 
     delete[] myPeople.persons;
