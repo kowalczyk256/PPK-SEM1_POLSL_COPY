@@ -31,6 +31,21 @@ struct Date {
     int day;
 };
 
+enum CircleRelation {
+    DISJOINT_EXTERNAL,
+    TANGENT_EXTERNAL,
+    INTERSECTING,
+    TANGENT_INTERNAL,
+    DISJOINT_INTERNAL,
+    CONCENTRIC,
+    SAME
+};
+
+struct Circle {
+    Vector center;
+    double radius;
+};
+
 int rand_int(int low, int high) {
     static default_random_engine re{ random_device{}() };
     uniform_int_distribution<int> uid{ low, high };
@@ -41,36 +56,49 @@ string getTypeString(Type t) {
     return (t == SUMMER) ? "Letnie" : "Zimowe";
 }
 
-Vector task1a(Vector v1, Vector v2) {
+string getRelationString(CircleRelation r) {
+    switch (r) {
+    case DISJOINT_EXTERNAL: return "Rozlaczne zewnetrznie";
+    case TANGENT_EXTERNAL: return "Styczne zewnetrznie";
+    case INTERSECTING: return "Przecinajace sie";
+    case TANGENT_INTERNAL: return "Styczne wewnetrznie";
+    case DISJOINT_INTERNAL: return "Rozlaczne wewnetrznie (jeden w drugim)";
+    case CONCENTRIC: return "Wspolsrodkowe";
+    case SAME: return "Pokrywaja sie (to samo kolo)";
+    default: return "Nieznane";
+    }
+}
+
+Vector AddVectors(Vector v1, Vector v2) {
     Vector result;
     result.x = v1.x + v2.x;
     result.y = v1.y + v2.y;
     return result;
 }
 
-Vector task1b(Vector v1, Vector v2) {
+Vector SubtractVectors(Vector v1, Vector v2) {
     Vector result;
     result.x = v1.x - v2.x;
     result.y = v1.y - v2.y;
     return result;
 }
 
-double task1c(Vector v) {
+double VectorLength(Vector v) {
     return sqrt(v.x * v.x + v.y * v.y);
 }
 
-Vector task1d(Vector v, double scale) {
+Vector ScaleVector(Vector v, double scale) {
     Vector result;
     result.x = v.x * scale;
     result.y = v.y * scale;
     return result;
 }
 
-double task1e(Vector v1, Vector v2) {
+double DotProduct(Vector v1, Vector v2) {
     return v1.x * v2.x + v1.y * v2.y;
 }
 
-void task1f(int n, string filename) {
+void GenerateRandomVectors(int n, string filename) {
     ofstream file(filename);
     if (file.is_open()) {
         for (int i = 0; i < n; i++) {
@@ -83,7 +111,7 @@ void task1f(int n, string filename) {
     }
 }
 
-void task1g(string filename) {
+void FindFurthestPoints(string filename) {
     ifstream file(filename);
     vector<Vector> points;
     double loadedX, loadedY;
@@ -106,8 +134,8 @@ void task1g(string filename) {
 
     for (size_t i = 0; i < points.size(); i++) {
         for (size_t j = i + 1; j < points.size(); j++) {
-            Vector diff = task1b(points[i], points[j]);
-            double distance = task1c(diff);
+            Vector diff = SubtractVectors(points[i], points[j]);
+            double distance = VectorLength(diff);
 
             if (distance > maxDistance) {
                 maxDistance = distance;
@@ -166,6 +194,24 @@ bool IsValidDate(Date d) {
     return true;
 }
 
+CircleRelation GetCircleRelation(Circle c1, Circle c2) {
+    Vector distVec = SubtractVectors(c1.center, c2.center);
+    double dist = VectorLength(distVec);
+
+    double rSum = c1.radius + c2.radius;
+    double rDiff = abs(c1.radius - c2.radius);
+
+    if (dist == 0 && c1.radius == c2.radius) return SAME;
+    if (dist == 0) return CONCENTRIC;
+    if (dist > rSum) return DISJOINT_EXTERNAL;
+    if (abs(dist - rSum) < 0.0001) return TANGENT_EXTERNAL;
+    if (dist > rDiff && dist < rSum) return INTERSECTING;
+    if (abs(dist - rDiff) < 0.0001) return TANGENT_INTERNAL;
+    if (dist < rDiff) return DISJOINT_INTERNAL;
+
+    return INTERSECTING;
+}
+
 int main() {
     Vector vector1 = { 3.0, 4.0 };
     Vector vector2 = { 1.0, 2.0 };
@@ -179,30 +225,30 @@ int main() {
     cout << "Wektor 2: [" << vector2.x << ", " << vector2.y << "]" << endl;
     cout << "----------------------------------------------------------------------" << endl;
 
-    Vector sum = task1a(vector1, vector2);
-    cout << "Suma: [" << sum.x << ", " << sum.y << "]" << endl;
+    Vector sum = AddVectors(vector1, vector2);
+    cout << "AddVectors: [" << sum.x << ", " << sum.y << "]" << endl;
     cout << "----------------------------------------------------------------------" << endl;
 
-    Vector diff = task1b(vector1, vector2);
-    cout << "Roznica: [" << diff.x << ", " << diff.y << "]" << endl;
+    Vector diff = SubtractVectors(vector1, vector2);
+    cout << "SubtractVectors: [" << diff.x << ", " << diff.y << "]" << endl;
     cout << "----------------------------------------------------------------------" << endl;
 
-    double length = task1c(vector1);
-    cout << "Dlugosc (Wektor 1): " << length << endl;
+    double length = VectorLength(vector1);
+    cout << "VectorLength (Wektor 1): " << length << endl;
     cout << "----------------------------------------------------------------------" << endl;
 
-    Vector scaled = task1d(vector1, 2.0);
-    cout << "Skalowanie (Wektor 1 * 2.0): [" << scaled.x << ", " << scaled.y << "]" << endl;
+    Vector scaled = ScaleVector(vector1, 2.0);
+    cout << "ScaleVector (Wektor 1 * 2.0): [" << scaled.x << ", " << scaled.y << "]" << endl;
     cout << "----------------------------------------------------------------------" << endl;
 
-    double dotProduct = task1e(vector1, vector2);
-    cout << "Iloczyn skalarny: " << dotProduct << endl;
+    double dotProduct = DotProduct(vector1, vector2);
+    cout << "DotProduct: " << dotProduct << endl;
     cout << "----------------------------------------------------------------------" << endl;
 
-    task1f(10, filename);
+    GenerateRandomVectors(10, filename);
     cout << "----------------------------------------------------------------------" << endl;
 
-    task1g(filename);
+    FindFurthestPoints(filename);
     cout << endl;
 
     Car myCar;
@@ -271,6 +317,39 @@ int main() {
     else if (comparison == 1) cout << "Data 1 jest pozniejsza";
     else cout << "Data 1 jest wczesniejsza";
     cout << endl;
+    cout << endl;
+
+    cout << "======================================================================" << endl;
+    cout << "                          ZADANIE 4: OKREGI                           " << endl;
+    cout << "======================================================================" << endl;
+
+    Circle c1 = { {0.0, 0.0}, 5.0 };
+    Circle c2 = { {8.0, 0.0}, 2.0 };
+    Circle c3 = { {3.0, 0.0}, 1.0 };
+    Circle c4 = { {0.0, 0.0}, 2.0 };
+    Circle c5 = { {10.0, 10.0}, 2.0 };
+
+    cout << "Okrag 1: Srodek[" << c1.center.x << ", " << c1.center.y << "], R=" << c1.radius << endl;
+    cout << "Okrag 2: Srodek[" << c2.center.x << ", " << c2.center.y << "], R=" << c2.radius << endl;
+    cout << "Okrag 3: Srodek[" << c3.center.x << ", " << c3.center.y << "], R=" << c3.radius << endl;
+    cout << "Okrag 4: Srodek[" << c4.center.x << ", " << c4.center.y << "], R=" << c4.radius << endl;
+    cout << "Okrag 5: Srodek[" << c5.center.x << ", " << c5.center.y << "], R=" << c5.radius << endl;
+    cout << "----------------------------------------------------------------------" << endl;
+
+    CircleRelation rel1 = GetCircleRelation(c1, c2);
+    cout << "Relacja C1 i C2 (dystans > R+r): " << getRelationString(rel1) << endl;
+    cout << "----------------------------------------------------------------------" << endl;
+
+    CircleRelation rel2 = GetCircleRelation(c1, c3);
+    cout << "Relacja C1 i C3 (dystans < R-r): " << getRelationString(rel2) << endl;
+    cout << "----------------------------------------------------------------------" << endl;
+
+    CircleRelation rel3 = GetCircleRelation(c1, c4);
+    cout << "Relacja C1 i C4 (srodek ten sam, inne R): " << getRelationString(rel3) << endl;
+    cout << "----------------------------------------------------------------------" << endl;
+
+    CircleRelation rel4 = GetCircleRelation(c1, c5);
+    cout << "Relacja C1 i C5: " << getRelationString(rel4) << endl;
     cout << "----------------------------------------------------------------------" << endl;
 
     return 0;
