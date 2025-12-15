@@ -233,6 +233,13 @@ bool AddPerson(People& people, const string& name, int age) {
     return true;
 }
 
+void PrintPeople(const People& people) {
+    cout << "Lista osob w strukturze (" << people.count << "/" << people.size << "):" << endl;
+    for (int i = 0; i < people.count; i++) {
+        cout << i + 1 << ". " << people.persons[i].name << " (" << people.persons[i].age << " lat)" << endl;
+    }
+}
+
 int main() {
     Vector vector1 = { 3.0, 4.0 };
     Vector vector2 = { 1.0, 2.0 };
@@ -380,7 +387,7 @@ int main() {
     cout << endl;
 
     cout << "======================================================================" << endl;
-    cout << "                      ZADANIE 1, 2 i 3: OSOBY                         " << endl;
+    cout << "                   ZADANIE 1, 2, 3 i 4: OSOBY                         " << endl;
     cout << "======================================================================" << endl;
 
     People myPeople;
@@ -412,11 +419,9 @@ int main() {
         cout << "Blad dodawania: Katarzyna (22 lat) - Brak miejsca" << endl;
 
     cout << "----------------------------------------------------------------------" << endl;
-    cout << "Aktualna lista osob w strukturze (" << myPeople.count << "/" << myPeople.size << "):" << endl;
 
-    for (int i = 0; i < myPeople.count; i++) {
-        cout << i + 1 << ". " << myPeople.persons[i].name << " (" << myPeople.persons[i].age << " lat)" << endl;
-    }
+    PrintPeople(myPeople);
+
     cout << "----------------------------------------------------------------------" << endl;
 
     delete[] myPeople.persons;
