@@ -51,6 +51,12 @@ struct Person {
     unsigned int age;
 };
 
+struct People {
+    Person* persons;
+    int size;
+    int count;
+};
+
 int rand_int(int low, int high) {
     static default_random_engine re{ random_device{}() };
     uniform_int_distribution<int> uid{ low, high };
@@ -217,13 +223,17 @@ CircleRelation GetCircleRelation(Circle c1, Circle c2) {
     return INTERSECTING;
 }
 
+bool AddPerson(People& people, const string& name, int age) {
+    if (people.count >= people.size) {
+        return false;
+    }
+    people.persons[people.count].name = name;
+    people.persons[people.count].age = age;
+    people.count++;
+    return true;
+}
+
 int main() {
-
-    cout << "######################################################################" << endl;
-    cout << "                               CZESC 1                                " << endl;
-    cout << "######################################################################" << endl;
-    cout << endl;
-
     Vector vector1 = { 3.0, 4.0 };
     Vector vector2 = { 1.0, 2.0 };
     string filename = "punkty.txt";
@@ -370,15 +380,46 @@ int main() {
     cout << endl;
 
     cout << "======================================================================" << endl;
-    cout << "                           ZADANIE 1: OSOBA                           " << endl;
+    cout << "                      ZADANIE 1, 2 i 3: OSOBY                         " << endl;
     cout << "======================================================================" << endl;
 
-    Person person1 = { "Jan", 25 };
-    Person person2 = { "Anna", 30 };
+    People myPeople;
+    myPeople.size = 3;
+    myPeople.count = 0;
+    myPeople.persons = new Person[myPeople.size];
 
-    cout << "Osoba 1: Imie=" << person1.name << ", Wiek=" << person1.age << endl;
-    cout << "Osoba 2: Imie=" << person2.name << ", Wiek=" << person2.age << endl;
+    cout << "Pojemnosc tablicy: " << myPeople.size << endl;
     cout << "----------------------------------------------------------------------" << endl;
+
+    if (AddPerson(myPeople, "Jan", 25))
+        cout << "Dodano: Jan (25 lat)" << endl;
+    else
+        cout << "Blad dodawania: Jan (25 lat) - Brak miejsca" << endl;
+
+    if (AddPerson(myPeople, "Anna", 30))
+        cout << "Dodano: Anna (30 lat)" << endl;
+    else
+        cout << "Blad dodawania: Anna (30 lat) - Brak miejsca" << endl;
+
+    if (AddPerson(myPeople, "Piotr", 40))
+        cout << "Dodano: Piotr (40 lat)" << endl;
+    else
+        cout << "Blad dodawania: Piotr (40 lat) - Brak miejsca" << endl;
+
+    if (AddPerson(myPeople, "Katarzyna", 22))
+        cout << "Dodano: Katarzyna (22 lat)" << endl;
+    else
+        cout << "Blad dodawania: Katarzyna (22 lat) - Brak miejsca" << endl;
+
+    cout << "----------------------------------------------------------------------" << endl;
+    cout << "Aktualna lista osob w strukturze (" << myPeople.count << "/" << myPeople.size << "):" << endl;
+
+    for (int i = 0; i < myPeople.count; i++) {
+        cout << i + 1 << ". " << myPeople.persons[i].name << " (" << myPeople.persons[i].age << " lat)" << endl;
+    }
+    cout << "----------------------------------------------------------------------" << endl;
+
+    delete[] myPeople.persons;
 
     return 0;
 }
