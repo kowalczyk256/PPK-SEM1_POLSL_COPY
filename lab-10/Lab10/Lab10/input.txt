@@ -1,0 +1,24 @@
+Student pisze program w jezyku C++
+Program to zbior instrukcji dla komputera
+Komputer wykonuje instrukcje bardzo szybko
+Jezyk C++ jest szybki i wydajny
+Student musi zaliczyc przedmiot
+Aby zaliczyc przedmiot student musi oddac projekt
+Projekt polega na zliczaniu slow
+Slowa sa wszedzie Plik tekstowy zawiera slowa
+Program czyta plik tekstowy Program liczy slowa
+Algorytm jest prosty Wczytaj slowo dodaj do mapy
+Mapa to struktura danych Mapa przechowuje klucz i wartosc
+Klucz to slowo Wartosc to liczba wystapien
+Gdy program dziala student jest szczesliwy
+Gdy program nie dziala student pije kawe
+Kawa pomaga w mysleniu Duzo kawy to duzo kodu
+Kod musi byc czytelny Czysty kod to dobry kod
+Kompilator sprawdza bledy Bledy sa frustrujace
+Ale student sie nie poddaje Student poprawia bledy
+Teraz program dziala poprawnie
+Wynik jest wyswietlany na ekranie
+Koniec programu Koniec pracy
+Program program program
+Kod kod kod
+Student student student
