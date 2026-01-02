@@ -1,15 +1,18 @@
-﻿/**
+/**
  * @file main.cpp
- * @brief Główny plik źródłowy programu.
+ * @brief Główny plik programu realizującego zachłanne kolorowanie grafu.
  *
- * Plik zawiera funkcję main, która zarządza przepływem sterowania aplikacji.
- * Odpowiada za inicjalizację struktur konfiguracyjnych, wywołanie procesu
- * wczytywania danych oraz uruchomienie algorytmu kolorowania, a także
- * zwraca odpowiednie kody błędów do systemu operacyjnego.
- *
+ * Plik zawiera funkcję main, która pełni rolę zarządcy aplikacji.
+ * Odpowiada za sterowanie przepływem danych: weryfikuje argumenty startowe,
+ * inicjuje puste struktury danych (zbiory wierzchołków i krawędzi) oraz
+ * wywołuje odpowiednie funkcje z modułu graph_utils w celu przetworzenia danych.
+ * 
+ * @param argc Liczba argumentów wiersza poleceń.
+ * @param argv Tablica argumentów wiersza poleceń.
+ * @return 0 Pomyślne zakończenie.
+ * @return 1 Błąd parsowania argumentów.
+ * @return 2 Błąd wczytywania grafu.
  * @author Paweł Kowalczyk
- * @date 2026
- * @copyright Copyright (c) 2026. Wszelkie prawa zastrzeżone.
  */
 
 #include <iostream>
@@ -18,24 +21,28 @@
 using namespace std;
 
 int main(int argc, char* argv[]) {
-    AppConfig config;
+    string inputPath;
+    string outputPath;
 
-    if (!parseArguments(argc, argv, config)) {
+    if (!parseArguments(argc, argv, inputPath, outputPath)) {
         cout << "Uzycie: " << argv[0] << " -i <plik_wej> -o <plik_wyj>\n";
         return 1;
     }
 
-    Graph graph;
+    VertexSet vertices;
+    EdgeSet edges;
 
-    cout << "Wczytywanie grafu...\n";
-    if (!loadGraph(config, graph)) {
+    cout << "Wczytywanie grafu z pliku: " << inputPath << "...\n";
+    if (!loadGraph(inputPath, vertices, edges)) {
         return 2;
     }
 
-    cout << "Wczytano " << graph.vertices.size() << " wierzcholkow.\n";
-    cout << "Rozpoczynam kolorowanie...\n";
+    cout << "Wczytano " << vertices.size() << " wierzcholkow i "
+        << edges.size() << " krawedzi.\n";
 
-    runGreedyColoring(config, graph);
+    saveGraphDebug(outputPath, vertices, edges);
+
+    cout << "Gotowe. Wynik zapisano w: " << outputPath << "\n";
 
     return 0;
 }

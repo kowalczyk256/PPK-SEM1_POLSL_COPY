@@ -1,15 +1,12 @@
-﻿/**
+/**
  * @file graph_utils.h
- * @brief Deklaracje struktur danych i funkcji do obsługi grafu.
+ * @brief Plik nagłówkowy zawierający deklaracje struktur danych i funkcji pomocniczych.
  *
- * Plik zawiera definicje struktur potrzebnych do przechowywania grafu oraz
- * konfiguracji programu. Znajdują się tu również zapowiedzi funkcji
- * odpowiedzialnych za wczytywanie danych, obsługę argumentów i właściwy
- * algorytm kolorowania.
+ * Plik ten definiuje niezbędne typy danych do reprezentacji grafu (zbiory wierzchołów
+ * i krawędzi) oraz zapowiada funkcje odpowiedzialne za obsługę wejścia/wyjścia,
+ * w tym parsowanie argumentów linii poleceń i wczytywanie pliku z danymi.
  *
  * @author Paweł Kowalczyk
- * @date 2026
- * @copyright Copyright (c) 2026. Wszelkie prawa zastrzeżone.
  */
 
 #ifndef GRAPH_UTILS_H
@@ -22,93 +19,79 @@
 #include <utility>
 #include <functional>
 
- // --- STRUKTURY DANYCH ---
+using namespace std;
 
  /**
-  * @struct PairHash
-  * @brief Struktura obliczająca unikalny skrót (hash) dla pary liczb.
-  *
-  * Jest to element techniczny wymagany przez C++, aby można było używać
-  * pary (std::pair) jako elementu w zbiorze (std::unordered_set).
-  * Wykorzystuje operacje bitowe (XOR i przesunięcia), aby pomieszać bity
-  * obu liczb i stworzyć unikalny identyfikator dla krawędzi.
-  */
+ * @struct PairHash
+ * @brief Prosta struktura haszująca dla par liczb.
+ * * Potrzebna, aby używać pair w unordered_set.
+ * Zamienia pary liczb na jeden unikalny numer.
+ */
 struct PairHash {
-    std::size_t operator()(const std::pair<int, int>& p) const {
-        
-        auto h1 = std::hash<int>{}(p.first);
-        auto h2 = std::hash<int>{}(p.second);
-
-        return h1 ^ (h2 + 0x9e3779b9 + (h1 << 6) + (h1 >> 2));
+    size_t operator()(const pair<int, int>& p) const {
+        return p.first * 100000 + p.second;
     }
 };
 
 /**
- * @struct AppConfig
- * @brief Przechowuje ustawienia programu odczytane z linii poleceń.
+ * @typedef VertexSet
+ * @brief Alias dla typu zbioru wierzchołków.
  *
- * Służy do wygodnego przekazywania ścieżek do plików między funkcjami,
- * zamiast podawania wielu osobnych zmiennych.
+ * Używamy unordered_set<int>, aby przechowywać unikalne numery wierzchołków.
+ * Zbiór ten automatycznie ignoruje duplikaty i zapewnia szybki dostęp.
  */
-struct AppConfig {
-    std::string inputPath;
-    std::string outputPath;
-};
+using VertexSet = unordered_set<int>;
 
 /**
- * @struct Graph
- * @brief Główna struktura reprezentująca graf.
+ * @typedef EdgeSet
+ * @brief Alias dla typu zbioru krawędzi.
  *
- * Przechowuje wierzchołki i krawędzie w osobnych zbiorach.
- * Używamy unordered_set dla szybkości działania (brak duplikatów, szybkie wyszukiwanie).
+ * Używamy unordered_set z naszą własną strukturą haszującą PairHash.
+ * Przechowuje pary wierzchołków (u, v) reprezentujące krawędzie.
  */
-struct Graph {
-    std::unordered_set<int> vertices;
-    std::unordered_set<std::pair<int, int>, PairHash> edges;
-};
-
-// --- FUNKCJE ---
+using EdgeSet = unordered_set<pair<int, int>, PairHash>;
 
 /**
- * @brief Odczytuje argumenty podane przy uruchomieniu programu.
+ * @brief Parsuje argumenty przekazane z wiersza poleceń.
  *
- * Sprawdza, czy użytkownik podał flagi -i (wejście) oraz -o (wyjście).
- * Jeśli tak, zapisuje ścieżki w strukturze config.
+ * Funkcja analizuje tablicę argv w poszukiwaniu przełączników:
+ * -i (ścieżka wejściowa)
+ * -o (ścieżka wyjściowa)
  *
- * @param argc Liczba argumentów (przekazana z main).
- * @param argv Tablica z argumentami (przekazana z main).
- * @param config Struktura, do której zostaną wpisane odczytane ścieżki.
- * @return true Jeśli udało się poprawnie odczytać oba parametry.
- * @return false Jeśli brakuje argumentów lub są błędne.
+ * @param argc Liczba argumentów (przekazana z funkcji main).
+ * @param argv Tablica wskaźników na argumenty (przekazana z funkcji main).
+ * @param inputPath Referencja do stringa, gdzie zostanie zapisana ścieżka pliku wejściowego.
+ * @param outputPath Referencja do stringa, gdzie zostanie zapisana ścieżka pliku wyjściowego.
+ * @return true Jeśli znaleziono oba wymagane przełączniki i ich wartości.
+ * @return false Jeśli brakuje argumentów lub są one niepoprawne.
  */
-bool parseArguments(int argc, char* argv[], AppConfig& config);
+bool parseArguments(int argc, char* argv[], string& inputPath, string& outputPath);
 
 /**
- * @brief Wczytuje graf z pliku tekstowego.
+ * @brief Wczytuje strukturę grafu z pliku tekstowego.
  *
- * Funkcja otwiera plik i "czyści" go ze zbędnych znaków (nawiasy, przecinki),
- * zamieniając je na spacje. Następnie wczytuje pary liczb do struktury grafu.
- * Pilnuje, aby w krawędzi mniejsza liczba była zawsze pierwsza.
+ * Funkcja otwiera plik, usuwa z niego znaki formatowania (nawiasy, przecinki),
+ * a następnie wczytuje pary liczb. Buduje zbiór wierzchołków oraz krawędzi.
+ * Zapewnia, że w parze reprezentującej krawędź mniejsza liczba jest zawsze pierwsza.
  *
- * @param config Struktura z konfiguracją (zawiera ścieżkę do pliku).
- * @param graph Struktura grafu, która zostanie wypełniona danymi.
- * @return true Jeśli plik został poprawnie wczytany.
- * @return false Jeśli nie udało się otworzyć pliku.
+ * @param filename ścieżka do pliku z definicją grafu.
+ * @param vertices Referencja do zbioru wierzchołków, który zostanie wypełniony.
+ * @param edges Referencja do zbioru krawędzi, który zostanie wypełniony.
+ * @return true Jeśli plik został poprawnie otwarty i wczytany.
+ * @return false Jeśli wystąpił błąd otwarcia pliku.
  */
-bool loadGraph(const AppConfig& config, Graph& graph);
+bool loadGraph(const string& filename, VertexSet& vertices, EdgeSet& edges);
 
 /**
- * @brief Wykonuje algorytm zachłannego kolorowania grafu.
+ * @brief Zapisuje wczytany graf do pliku (funkcja testowa).
  *
- * Jest to główna logika programu. Działa w pętli:
- * 1. Tworzy nową grupę dla koloru.
- * 2. Przegląda niepokolorowane wierzchołki.
- * 3. Jeśli wierzchołek nie ma sąsiada w obecnej grupie, dodaje go do niej.
- * 4. Zapisuje grupę do pliku wynikowego.
+ * Służy do weryfikacji etapu 1 zadania. Zapisuje listę wierzchołków
+ * oraz listę krawędzi w czytelnym formacie do wskazanego pliku.
  *
- * @param config Struktura z konfiguracją (zawiera ścieżkę do pliku wynikowego).
- * @param graph Struktura grafu (zostanie zmodyfikowana - wierzchołki będą usuwane).
+ * @param filename ścieżka do pliku wynikowego.
+ * @param vertices Zbiór wczytanych wierzchołków.
+ * @param edges Zbiór wczytanych krawędzi.
  */
-void runGreedyColoring(const AppConfig& config, Graph& graph);
+void saveGraphDebug(const string& filename, const VertexSet& vertices, const EdgeSet& edges);
 
 #endif
