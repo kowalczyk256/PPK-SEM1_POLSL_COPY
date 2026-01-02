@@ -1,18 +1,15 @@
-/**
+﻿/**
  * @file main.cpp
- * @brief Główny plik programu realizującego zachłanne kolorowanie grafu.
+ * @brief Główny plik źródłowy programu.
  *
- * Plik zawiera funkcję main, która pełni rolę zarządcy aplikacji.
- * Odpowiada za sterowanie przepływem danych: weryfikuje argumenty startowe,
- * inicjuje puste struktury danych (zbiory wierzchołków i krawędzi) oraz
- * wywołuje odpowiednie funkcje z modułu graph_utils w celu przetworzenia danych.
- * 
- * @param argc Liczba argumentów wiersza poleceń.
- * @param argv Tablica argumentów wiersza poleceń.
- * @return 0 Pomyślne zakończenie.
- * @return 1 Błąd parsowania argumentów.
- * @return 2 Błąd wczytywania grafu.
+ * Plik zawiera funkcję main, która zarządza przepływem sterowania aplikacji.
+ * Odpowiada za inicjalizację struktur konfiguracyjnych, wywołanie procesu
+ * wczytywania danych oraz uruchomienie algorytmu kolorowania, a także
+ * zwraca odpowiednie kody błędów do systemu operacyjnego.
+ *
  * @author Paweł Kowalczyk
+ * @date 2026
+ * @copyright Copyright (c) 2026. Wszelkie prawa zastrzeżone.
  */
 
 #include <iostream>
@@ -21,28 +18,24 @@
 using namespace std;
 
 int main(int argc, char* argv[]) {
-    string inputPath;
-    string outputPath;
+    AppConfig config;
 
-    if (!parseArguments(argc, argv, inputPath, outputPath)) {
+    if (!parseArguments(argc, argv, config)) {
         cout << "Uzycie: " << argv[0] << " -i <plik_wej> -o <plik_wyj>\n";
         return 1;
     }
 
-    VertexSet vertices;
-    EdgeSet edges;
+    Graph graph;
 
-    cout << "Wczytywanie grafu z pliku: " << inputPath << "...\n";
-    if (!loadGraph(inputPath, vertices, edges)) {
+    cout << "Wczytywanie grafu...\n";
+    if (!loadGraph(config, graph)) {
         return 2;
     }
 
-    cout << "Wczytano " << vertices.size() << " wierzcholkow i "
-        << edges.size() << " krawedzi.\n";
+    cout << "Wczytano " << graph.vertices.size() << " wierzcholkow.\n";
+    cout << "Rozpoczynam kolorowanie...\n";
 
-    saveGraphDebug(outputPath, vertices, edges);
-
-    cout << "Gotowe. Wynik zapisano w: " << outputPath << "\n";
+    runGreedyColoring(config, graph);
 
     return 0;
 }
